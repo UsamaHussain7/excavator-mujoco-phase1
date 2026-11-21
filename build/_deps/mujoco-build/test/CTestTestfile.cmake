@@ -1,0 +1,24 @@
+# CMake generated Testfile for 
+# Source directory: /home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test
+# Build directory: /home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-build/test
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
+add_test(MujocoTestTest.MjUserWarningFailsTest "/home/hussain/excavator_simulator_mujoco/build/bin/fixture_test" "--gtest_filter=MujocoTestTest.MjUserWarningFailsTest")
+set_tests_properties(MujocoTestTest.MjUserWarningFailsTest PROPERTIES  SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]" WORKING_DIRECTORY "/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test" _BACKTRACE_TRIPLES "/usr/share/cmake-3.28/Modules/GoogleTest.cmake;402;add_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;37;gtest_add_tests;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;68;mujoco_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;0;")
+add_test(MujocoTestTest.MjUserErrorFailsTest "/home/hussain/excavator_simulator_mujoco/build/bin/fixture_test" "--gtest_filter=MujocoTestTest.MjUserErrorFailsTest")
+set_tests_properties(MujocoTestTest.MjUserErrorFailsTest PROPERTIES  SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]" WORKING_DIRECTORY "/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test" _BACKTRACE_TRIPLES "/usr/share/cmake-3.28/Modules/GoogleTest.cmake;402;add_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;37;gtest_add_tests;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;68;mujoco_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;0;")
+add_test(MujocoErrorTestGuardTest.NestedErrorGuards "/home/hussain/excavator_simulator_mujoco/build/bin/fixture_test" "--gtest_filter=MujocoErrorTestGuardTest.NestedErrorGuards")
+set_tests_properties(MujocoErrorTestGuardTest.NestedErrorGuards PROPERTIES  SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]" WORKING_DIRECTORY "/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test" _BACKTRACE_TRIPLES "/usr/share/cmake-3.28/Modules/GoogleTest.cmake;402;add_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;37;gtest_add_tests;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;68;mujoco_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;0;")
+add_test(HeaderTest.EnumsAreInts "/home/hussain/excavator_simulator_mujoco/build/bin/header_test" "--gtest_filter=HeaderTest.EnumsAreInts")
+set_tests_properties(HeaderTest.EnumsAreInts PROPERTIES  SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]" WORKING_DIRECTORY "/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test" _BACKTRACE_TRIPLES "/usr/share/cmake-3.28/Modules/GoogleTest.cmake;402;add_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;37;gtest_add_tests;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;71;mujoco_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;0;")
+add_test(PipelineTest.SparseDenseEquivalent "/home/hussain/excavator_simulator_mujoco/build/bin/pipeline_test" "--gtest_filter=PipelineTest.SparseDenseEquivalent")
+set_tests_properties(PipelineTest.SparseDenseEquivalent PROPERTIES  SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]" WORKING_DIRECTORY "/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test" _BACKTRACE_TRIPLES "/usr/share/cmake-3.28/Modules/GoogleTest.cmake;402;add_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;37;gtest_add_tests;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;74;mujoco_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;0;")
+add_test(PipelineTest.DeterministicNoWarmstart "/home/hussain/excavator_simulator_mujoco/build/bin/pipeline_test" "--gtest_filter=PipelineTest.DeterministicNoWarmstart")
+set_tests_properties(PipelineTest.DeterministicNoWarmstart PROPERTIES  SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]" WORKING_DIRECTORY "/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test" _BACKTRACE_TRIPLES "/usr/share/cmake-3.28/Modules/GoogleTest.cmake;402;add_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;37;gtest_add_tests;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;74;mujoco_test;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/test/CMakeLists.txt;0;")
+subdirs("benchmark")
+subdirs("engine")
+subdirs("sample")
+subdirs("user")
+subdirs("xml")
+subdirs("plugin/elasticity")

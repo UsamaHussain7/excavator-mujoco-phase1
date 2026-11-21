@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/home/hussain/excavator_simulator_mujoco/build/_deps/marchingcubecpp-subbuild/CMakeFiles/marchingcubecpp-populate"
+		},
+		{
+			"file" : "/home/hussain/excavator_simulator_mujoco/build/_deps/marchingcubecpp-subbuild/CMakeFiles/marchingcubecpp-populate.rule"
+		},
+		{
+			"file" : "/home/hussain/excavator_simulator_mujoco/build/_deps/marchingcubecpp-subbuild/CMakeFiles/marchingcubecpp-populate-complete.rule"
+		},
+		{
+			"file" : "/home/hussain/excavator_simulator_mujoco/build/_deps/marchingcubecpp-subbuild/marchingcubecpp-populate-prefix/src/marchingcubecpp-populate-stamp/marchingcubecpp-populate-build.rule"
+		},
+		{
+			"file" : "/home/hussain/excavator_simulator_mujoco/build/_deps/marchingcubecpp-subbuild/marchingcubecpp-populate-prefix/src/marchingcubecpp-populate-stamp/marchingcubecpp-populate-configure.rule"
+		},
+		{
+			"file" : "/home/hussain/excavator_simulator_mujoco/build/_deps/marchingcubecpp-subbuild/marchingcubecpp-populate-prefix/src/marchingcubecpp-populate-stamp/marchingcubecpp-populate-download.rule"
+		},
+		{
+			"file" : "/home/hussain/excavator_simulator_mujoco/build/_deps/marchingcubecpp-subbuild/marchingcubecpp-populate-prefix/src/marchingcubecpp-populate-stamp/marchingcubecpp-populate-install.rule"
+		},
+		{
+			"file" : "/home/hussain/excavator_simulator_mujoco/build/_deps/marchingcubecpp-subbuild/marchingcubecpp-populate-prefix/src/marchingcubecpp-populate-stamp/marchingcubecpp-populate-mkdir.rule"
+		},
+		{
+			"file" : "/home/hussain/excavator_simulator_mujoco/build/_deps/marchingcubecpp-subbuild/marchingcubecpp-populate-prefix/src/marchingcubecpp-populate-stamp/marchingcubecpp-populate-patch.rule"
+		},
+		{
+			"file" : "/home/hussain/excavator_simulator_mujoco/build/_deps/marchingcubecpp-subbuild/marchingcubecpp-populate-prefix/src/marchingcubecpp-populate-stamp/marchingcubecpp-populate-test.rule"
+		},
+		{
+			"file" : "/home/hussain/excavator_simulator_mujoco/build/_deps/marchingcubecpp-subbuild/marchingcubecpp-populate-prefix/src/marchingcubecpp-populate-stamp/marchingcubecpp-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"marchingcubecpp-populate"
+		],
+		"name" : "marchingcubecpp-populate"
+	}
+}

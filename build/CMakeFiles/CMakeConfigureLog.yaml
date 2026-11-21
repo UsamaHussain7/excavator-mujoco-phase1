@@ -1,0 +1,2126 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:233 (message)"
+      - "CMakeLists.txt:27 (project)"
+    message: |
+      The system is: Linux - 6.18.33.2-microsoft-standard-WSL2 - x86_64
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:27 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /usr/bin/clang 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+      
+      The C compiler identification is Clang, found in:
+        /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/3.28.3/CompilerIdC/a.out
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:27 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /usr/bin/clang++ 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is Clang, found in:
+        /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/3.28.3/CompilerIdCXX/a.out
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:27 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-0VpQGi"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-0VpQGi"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-0VpQGi'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d97cd/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_d97cd.dir/build.make CMakeFiles/cmTC_d97cd.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-0VpQGi'
+        Building C object CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o
+        /usr/bin/clang   -v -MD -MT CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c
+        Ubuntu clang version 18.1.3 (1ubuntu1)
+        Target: x86_64-pc-linux-gnu
+        Thread model: posix
+        InstalledDir: /usr/bin
+        Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13
+        Selected GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13
+        Candidate multilib: .;@m64
+        Selected multilib: .;@m64
+         (in-process)
+         "/usr/lib/llvm-18/bin/clang" -cc1 -triple x86_64-pc-linux-gnu -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-0VpQGi -v -fcoverage-compilation-dir=/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-0VpQGi -resource-dir /usr/lib/llvm-18/lib/clang/18 -dependency-file CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o.d -MT CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -sys-header-deps -internal-isystem /usr/lib/llvm-18/lib/clang/18/include -internal-isystem /usr/local/include -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -x c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c
+        clang -cc1 version 18.1.3 based upon LLVM 18.1.3 default target x86_64-pc-linux-gnu
+        ignoring nonexistent directory "/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include"
+        ignoring nonexistent directory "/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /usr/lib/llvm-18/lib/clang/18/include
+         /usr/local/include
+         /usr/include/x86_64-linux-gnu
+         /usr/include
+        End of search list.
+        Linking C executable cmTC_d97cd
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d97cd.dir/link.txt --verbose=1
+        /usr/bin/clang  -v CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -o cmTC_d97cd 
+        Ubuntu clang version 18.1.3 (1ubuntu1)
+        Target: x86_64-pc-linux-gnu
+        Thread model: posix
+        InstalledDir: /usr/bin
+        Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13
+        Selected GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13
+        Candidate multilib: .;@m64
+        Selected multilib: .;@m64
+         "/usr/bin/ld" -z relro --hash-style=gnu --build-id --eh-frame-hdr -m elf_x86_64 -pie -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_d97cd /lib/x86_64-linux-gnu/Scrt1.o /lib/x86_64-linux-gnu/crti.o /usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/bin/../lib/gcc/x86_64-linux-gnu/13 -L/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../lib64 -L/lib/x86_64-linux-gnu -L/lib/../lib64 -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib64 -L/lib -L/usr/lib CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtendS.o /lib/x86_64-linux-gnu/crtn.o
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-0VpQGi'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:127 (message)"
+      - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:27 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/usr/lib/llvm-18/lib/clang/18/include]
+          add: [/usr/local/include]
+          add: [/usr/include/x86_64-linux-gnu]
+          add: [/usr/include]
+        end of search list found
+        collapse include dir [/usr/lib/llvm-18/lib/clang/18/include] ==> [/usr/lib/llvm-18/lib/clang/18/include]
+        collapse include dir [/usr/local/include] ==> [/usr/local/include]
+        collapse include dir [/usr/include/x86_64-linux-gnu] ==> [/usr/include/x86_64-linux-gnu]
+        collapse include dir [/usr/include] ==> [/usr/include]
+        implicit include dirs: [/usr/lib/llvm-18/lib/clang/18/include;/usr/local/include;/usr/include/x86_64-linux-gnu;/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:159 (message)"
+      - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:27 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        ignore line: [Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-0VpQGi']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d97cd/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_d97cd.dir/build.make CMakeFiles/cmTC_d97cd.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-0VpQGi']
+        ignore line: [Building C object CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/clang   -v -MD -MT CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c]
+        ignore line: [Ubuntu clang version 18.1.3 (1ubuntu1)]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /usr/bin]
+        ignore line: [Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13]
+        ignore line: [Selected GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13]
+        ignore line: [Candidate multilib: .]
+        ignore line: [@m64]
+        ignore line: [Selected multilib: .]
+        ignore line: [@m64]
+        ignore line: [ (in-process)]
+        ignore line: [ "/usr/lib/llvm-18/bin/clang" -cc1 -triple x86_64-pc-linux-gnu -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-0VpQGi -v -fcoverage-compilation-dir=/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-0VpQGi -resource-dir /usr/lib/llvm-18/lib/clang/18 -dependency-file CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o.d -MT CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -sys-header-deps -internal-isystem /usr/lib/llvm-18/lib/clang/18/include -internal-isystem /usr/local/include -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -x c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c]
+        ignore line: [clang -cc1 version 18.1.3 based upon LLVM 18.1.3 default target x86_64-pc-linux-gnu]
+        ignore line: [ignoring nonexistent directory "/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include"]
+        ignore line: [ignoring nonexistent directory "/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /usr/lib/llvm-18/lib/clang/18/include]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /usr/include/x86_64-linux-gnu]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [Linking C executable cmTC_d97cd]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d97cd.dir/link.txt --verbose=1]
+        ignore line: [/usr/bin/clang  -v CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -o cmTC_d97cd ]
+        ignore line: [Ubuntu clang version 18.1.3 (1ubuntu1)]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /usr/bin]
+        ignore line: [Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13]
+        ignore line: [Selected GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13]
+        ignore line: [Candidate multilib: .]
+        ignore line: [@m64]
+        ignore line: [Selected multilib: .]
+        ignore line: [@m64]
+        link line: [ "/usr/bin/ld" -z relro --hash-style=gnu --build-id --eh-frame-hdr -m elf_x86_64 -pie -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_d97cd /lib/x86_64-linux-gnu/Scrt1.o /lib/x86_64-linux-gnu/crti.o /usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/bin/../lib/gcc/x86_64-linux-gnu/13 -L/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../lib64 -L/lib/x86_64-linux-gnu -L/lib/../lib64 -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib64 -L/lib -L/usr/lib CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtendS.o /lib/x86_64-linux-gnu/crtn.o]
+          arg [/usr/bin/ld] ==> ignore
+          arg [-zrelro] ==> ignore
+          arg [--hash-style=gnu] ==> ignore
+          arg [--build-id] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_x86_64] ==> ignore
+          arg [-pie] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_d97cd] ==> ignore
+          arg [/lib/x86_64-linux-gnu/Scrt1.o] ==> obj [/lib/x86_64-linux-gnu/Scrt1.o]
+          arg [/lib/x86_64-linux-gnu/crti.o] ==> obj [/lib/x86_64-linux-gnu/crti.o]
+          arg [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o] ==> obj [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o]
+          arg [-L/usr/bin/../lib/gcc/x86_64-linux-gnu/13] ==> dir [/usr/bin/../lib/gcc/x86_64-linux-gnu/13]
+          arg [-L/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../lib64] ==> dir [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../lib64]
+          arg [-L/lib/x86_64-linux-gnu] ==> dir [/lib/x86_64-linux-gnu]
+          arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+          arg [-L/usr/lib/x86_64-linux-gnu] ==> dir [/usr/lib/x86_64-linux-gnu]
+          arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+          arg [-L/lib] ==> dir [/lib]
+          arg [-L/usr/lib] ==> dir [/usr/lib]
+          arg [CMakeFiles/cmTC_d97cd.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [-lgcc] ==> lib [gcc]
+          arg [--as-needed] ==> ignore
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [--no-as-needed] ==> ignore
+          arg [-lc] ==> lib [c]
+          arg [-lgcc] ==> lib [gcc]
+          arg [--as-needed] ==> ignore
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [--no-as-needed] ==> ignore
+          arg [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtendS.o] ==> obj [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtendS.o]
+          arg [/lib/x86_64-linux-gnu/crtn.o] ==> obj [/lib/x86_64-linux-gnu/crtn.o]
+        collapse obj [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o] ==> [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o]
+        collapse obj [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtendS.o] ==> [/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o]
+        collapse library dir [/usr/bin/../lib/gcc/x86_64-linux-gnu/13] ==> [/usr/lib/gcc/x86_64-linux-gnu/13]
+        collapse library dir [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../lib64] ==> [/usr/lib64]
+        collapse library dir [/lib/x86_64-linux-gnu] ==> [/lib/x86_64-linux-gnu]
+        collapse library dir [/lib/../lib64] ==> [/lib64]
+        collapse library dir [/usr/lib/x86_64-linux-gnu] ==> [/usr/lib/x86_64-linux-gnu]
+        collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+        collapse library dir [/lib] ==> [/lib]
+        collapse library dir [/usr/lib] ==> [/usr/lib]
+        implicit libs: [gcc;gcc_s;c;gcc;gcc_s]
+        implicit objs: [/lib/x86_64-linux-gnu/Scrt1.o;/lib/x86_64-linux-gnu/crti.o;/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o;/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o;/lib/x86_64-linux-gnu/crtn.o]
+        implicit dirs: [/usr/lib/gcc/x86_64-linux-gnu/13;/usr/lib64;/lib/x86_64-linux-gnu;/lib64;/usr/lib/x86_64-linux-gnu;/lib;/usr/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:27 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-IP2jwl"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-IP2jwl"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-IP2jwl'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_4246d/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_4246d.dir/build.make CMakeFiles/cmTC_4246d.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-IP2jwl'
+        Building CXX object CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/clang++   -v -MD -MT CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp
+        Ubuntu clang version 18.1.3 (1ubuntu1)
+        Target: x86_64-pc-linux-gnu
+        Thread model: posix
+        InstalledDir: /usr/bin
+        Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13
+        Selected GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13
+        Candidate multilib: .;@m64
+        Selected multilib: .;@m64
+         (in-process)
+         "/usr/lib/llvm-18/bin/clang" -cc1 -triple x86_64-pc-linux-gnu -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-IP2jwl -v -fcoverage-compilation-dir=/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-IP2jwl -resource-dir /usr/lib/llvm-18/lib/clang/18 -dependency-file CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward -internal-isystem /usr/lib/llvm-18/lib/clang/18/include -internal-isystem /usr/local/include -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -fdeprecated-macro -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -x c++ /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp
+        clang -cc1 version 18.1.3 based upon LLVM 18.1.3 default target x86_64-pc-linux-gnu
+        ignoring nonexistent directory "/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include"
+        ignoring nonexistent directory "/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13
+         /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13
+         /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward
+         /usr/lib/llvm-18/lib/clang/18/include
+         /usr/local/include
+         /usr/include/x86_64-linux-gnu
+         /usr/include
+        End of search list.
+        Linking CXX executable cmTC_4246d
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4246d.dir/link.txt --verbose=1
+        /usr/bin/clang++  -v CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_4246d 
+        Ubuntu clang version 18.1.3 (1ubuntu1)
+        Target: x86_64-pc-linux-gnu
+        Thread model: posix
+        InstalledDir: /usr/bin
+        Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13
+        Selected GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13
+        Candidate multilib: .;@m64
+        Selected multilib: .;@m64
+         "/usr/bin/ld" -z relro --hash-style=gnu --build-id --eh-frame-hdr -m elf_x86_64 -pie -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_4246d /lib/x86_64-linux-gnu/Scrt1.o /lib/x86_64-linux-gnu/crti.o /usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/bin/../lib/gcc/x86_64-linux-gnu/13 -L/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../lib64 -L/lib/x86_64-linux-gnu -L/lib/../lib64 -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib64 -L/lib -L/usr/lib CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtendS.o /lib/x86_64-linux-gnu/crtn.o
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-IP2jwl'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:127 (message)"
+      - "/usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:27 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13]
+          add: [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13]
+          add: [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward]
+          add: [/usr/lib/llvm-18/lib/clang/18/include]
+          add: [/usr/local/include]
+          add: [/usr/include/x86_64-linux-gnu]
+          add: [/usr/include]
+        end of search list found
+        collapse include dir [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13] ==> [/usr/include/c++/13]
+        collapse include dir [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13] ==> [/usr/include/x86_64-linux-gnu/c++/13]
+        collapse include dir [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward] ==> [/usr/include/c++/13/backward]
+        collapse include dir [/usr/lib/llvm-18/lib/clang/18/include] ==> [/usr/lib/llvm-18/lib/clang/18/include]
+        collapse include dir [/usr/local/include] ==> [/usr/local/include]
+        collapse include dir [/usr/include/x86_64-linux-gnu] ==> [/usr/include/x86_64-linux-gnu]
+        collapse include dir [/usr/include] ==> [/usr/include]
+        implicit include dirs: [/usr/include/c++/13;/usr/include/x86_64-linux-gnu/c++/13;/usr/include/c++/13/backward;/usr/lib/llvm-18/lib/clang/18/include;/usr/local/include;/usr/include/x86_64-linux-gnu;/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:159 (message)"
+      - "/usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:27 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        ignore line: [Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-IP2jwl']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_4246d/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_4246d.dir/build.make CMakeFiles/cmTC_4246d.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-IP2jwl']
+        ignore line: [Building CXX object CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/clang++   -v -MD -MT CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Ubuntu clang version 18.1.3 (1ubuntu1)]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /usr/bin]
+        ignore line: [Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13]
+        ignore line: [Selected GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13]
+        ignore line: [Candidate multilib: .]
+        ignore line: [@m64]
+        ignore line: [Selected multilib: .]
+        ignore line: [@m64]
+        ignore line: [ (in-process)]
+        ignore line: [ "/usr/lib/llvm-18/bin/clang" -cc1 -triple x86_64-pc-linux-gnu -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-IP2jwl -v -fcoverage-compilation-dir=/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-IP2jwl -resource-dir /usr/lib/llvm-18/lib/clang/18 -dependency-file CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward -internal-isystem /usr/lib/llvm-18/lib/clang/18/include -internal-isystem /usr/local/include -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -fdeprecated-macro -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -x c++ /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [clang -cc1 version 18.1.3 based upon LLVM 18.1.3 default target x86_64-pc-linux-gnu]
+        ignore line: [ignoring nonexistent directory "/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include"]
+        ignore line: [ignoring nonexistent directory "/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13]
+        ignore line: [ /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13]
+        ignore line: [ /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward]
+        ignore line: [ /usr/lib/llvm-18/lib/clang/18/include]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /usr/include/x86_64-linux-gnu]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [Linking CXX executable cmTC_4246d]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4246d.dir/link.txt --verbose=1]
+        ignore line: [/usr/bin/clang++  -v CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_4246d ]
+        ignore line: [Ubuntu clang version 18.1.3 (1ubuntu1)]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /usr/bin]
+        ignore line: [Found candidate GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13]
+        ignore line: [Selected GCC installation: /usr/bin/../lib/gcc/x86_64-linux-gnu/13]
+        ignore line: [Candidate multilib: .]
+        ignore line: [@m64]
+        ignore line: [Selected multilib: .]
+        ignore line: [@m64]
+        link line: [ "/usr/bin/ld" -z relro --hash-style=gnu --build-id --eh-frame-hdr -m elf_x86_64 -pie -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_4246d /lib/x86_64-linux-gnu/Scrt1.o /lib/x86_64-linux-gnu/crti.o /usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/bin/../lib/gcc/x86_64-linux-gnu/13 -L/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../lib64 -L/lib/x86_64-linux-gnu -L/lib/../lib64 -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib64 -L/lib -L/usr/lib CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtendS.o /lib/x86_64-linux-gnu/crtn.o]
+          arg [/usr/bin/ld] ==> ignore
+          arg [-zrelro] ==> ignore
+          arg [--hash-style=gnu] ==> ignore
+          arg [--build-id] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_x86_64] ==> ignore
+          arg [-pie] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_4246d] ==> ignore
+          arg [/lib/x86_64-linux-gnu/Scrt1.o] ==> obj [/lib/x86_64-linux-gnu/Scrt1.o]
+          arg [/lib/x86_64-linux-gnu/crti.o] ==> obj [/lib/x86_64-linux-gnu/crti.o]
+          arg [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o] ==> obj [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o]
+          arg [-L/usr/bin/../lib/gcc/x86_64-linux-gnu/13] ==> dir [/usr/bin/../lib/gcc/x86_64-linux-gnu/13]
+          arg [-L/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../lib64] ==> dir [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../lib64]
+          arg [-L/lib/x86_64-linux-gnu] ==> dir [/lib/x86_64-linux-gnu]
+          arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+          arg [-L/usr/lib/x86_64-linux-gnu] ==> dir [/usr/lib/x86_64-linux-gnu]
+          arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+          arg [-L/lib] ==> dir [/lib]
+          arg [-L/usr/lib] ==> dir [/usr/lib]
+          arg [CMakeFiles/cmTC_4246d.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [-lm] ==> lib [m]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lc] ==> lib [c]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtendS.o] ==> obj [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtendS.o]
+          arg [/lib/x86_64-linux-gnu/crtn.o] ==> obj [/lib/x86_64-linux-gnu/crtn.o]
+        collapse obj [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o] ==> [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o]
+        collapse obj [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtendS.o] ==> [/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o]
+        collapse library dir [/usr/bin/../lib/gcc/x86_64-linux-gnu/13] ==> [/usr/lib/gcc/x86_64-linux-gnu/13]
+        collapse library dir [/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../lib64] ==> [/usr/lib64]
+        collapse library dir [/lib/x86_64-linux-gnu] ==> [/lib/x86_64-linux-gnu]
+        collapse library dir [/lib/../lib64] ==> [/lib64]
+        collapse library dir [/usr/lib/x86_64-linux-gnu] ==> [/usr/lib/x86_64-linux-gnu]
+        collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+        collapse library dir [/lib] ==> [/lib]
+        collapse library dir [/usr/lib] ==> [/usr/lib]
+        implicit libs: [stdc++;m;gcc_s;gcc;c;gcc_s;gcc]
+        implicit objs: [/lib/x86_64-linux-gnu/Scrt1.o;/lib/x86_64-linux-gnu/crti.o;/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o;/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o;/lib/x86_64-linux-gnu/crtn.o]
+        implicit dirs: [/usr/lib/gcc/x86_64-linux-gnu/13;/usr/lib64;/lib/x86_64-linux-gnu;/lib64;/usr/lib/x86_64-linux-gnu;/lib;/usr/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/FindThreads.cmake:97 (CHECK_C_SOURCE_COMPILES)"
+      - "/usr/share/cmake-3.28/Modules/FindThreads.cmake:163 (_threads_check_libc)"
+      - "CMakeLists.txt:37 (find_package)"
+    checks:
+      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Z8tyLE"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Z8tyLE"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake"
+    buildResult:
+      variable: "CMAKE_HAVE_LIBC_PTHREAD"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Z8tyLE'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2f0aa/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_2f0aa.dir/build.make CMakeFiles/cmTC_2f0aa.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Z8tyLE'
+        Building C object CMakeFiles/cmTC_2f0aa.dir/src.c.o
+        /usr/bin/clang -DCMAKE_HAVE_LIBC_PTHREAD   -MD -MT CMakeFiles/cmTC_2f0aa.dir/src.c.o -MF CMakeFiles/cmTC_2f0aa.dir/src.c.o.d -o CMakeFiles/cmTC_2f0aa.dir/src.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Z8tyLE/src.c
+        Linking C executable cmTC_2f0aa
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2f0aa.dir/link.txt --verbose=1
+        /usr/bin/clang CMakeFiles/cmTC_2f0aa.dir/src.c.o -o cmTC_2f0aa 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Z8tyLE'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "build/_deps/mujoco-src/cmake/CheckAvxSupport.cmake:34 (check_c_source_compiles)"
+      - "build/_deps/mujoco-src/cmake/MujocoOptions.cmake:76 (get_avx_compile_options)"
+      - "build/_deps/mujoco-src/CMakeLists.txt:51 (include)"
+    checks:
+      - "Performing Test CAN_BUILD_AVX"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yC9jfw"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yC9jfw"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "CAN_BUILD_AVX"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yC9jfw'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_27ca6/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_27ca6.dir/build.make CMakeFiles/cmTC_27ca6.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yC9jfw'
+        Building C object CMakeFiles/cmTC_27ca6.dir/src.c.o
+        /usr/bin/clang -DCAN_BUILD_AVX  -mavx -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_27ca6.dir/src.c.o -MF CMakeFiles/cmTC_27ca6.dir/src.c.o.d -o CMakeFiles/cmTC_27ca6.dir/src.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yC9jfw/src.c
+        Linking C executable cmTC_27ca6
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_27ca6.dir/link.txt --verbose=1
+        /usr/bin/clang  -mavx CMakeFiles/cmTC_27ca6.dir/src.c.o -o cmTC_27ca6 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yC9jfw'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "build/_deps/mujoco-src/cmake/MujocoLinkOptions.cmake:38 (check_c_source_compiles)"
+      - "build/_deps/mujoco-src/cmake/MujocoOptions.cmake:85 (get_mujoco_extra_link_options)"
+      - "build/_deps/mujoco-src/CMakeLists.txt:51 (include)"
+    checks:
+      - "Performing Test SUPPORTS_LLD"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ERITZr"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ERITZr"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "SUPPORTS_LLD"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ERITZr'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_9d854/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_9d854.dir/build.make CMakeFiles/cmTC_9d854.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ERITZr'
+        Building C object CMakeFiles/cmTC_9d854.dir/src.c.o
+        /usr/bin/clang -DSUPPORTS_LLD  -fuse-ld=lld -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_9d854.dir/src.c.o -MF CMakeFiles/cmTC_9d854.dir/src.c.o.d -o CMakeFiles/cmTC_9d854.dir/src.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ERITZr/src.c
+        clang: warning: argument unused during compilation: '-fuse-ld=lld' [-Wunused-command-line-argument]
+        Linking C executable cmTC_9d854
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9d854.dir/link.txt --verbose=1
+        /usr/bin/clang  -fuse-ld=lld CMakeFiles/cmTC_9d854.dir/src.c.o -o cmTC_9d854 
+        clang: error: invalid linker name in argument '-fuse-ld=lld'
+        gmake[1]: *** [CMakeFiles/cmTC_9d854.dir/build.make:100: cmTC_9d854] Error 1
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ERITZr'
+        gmake: *** [Makefile:127: cmTC_9d854/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "build/_deps/mujoco-src/cmake/MujocoLinkOptions.cmake:43 (check_c_source_compiles)"
+      - "build/_deps/mujoco-src/cmake/MujocoOptions.cmake:85 (get_mujoco_extra_link_options)"
+      - "build/_deps/mujoco-src/CMakeLists.txt:51 (include)"
+    checks:
+      - "Performing Test SUPPORTS_GOLD"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yzaVJH"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yzaVJH"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "SUPPORTS_GOLD"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yzaVJH'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_37c2d/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_37c2d.dir/build.make CMakeFiles/cmTC_37c2d.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yzaVJH'
+        Building C object CMakeFiles/cmTC_37c2d.dir/src.c.o
+        /usr/bin/clang -DSUPPORTS_GOLD  -fuse-ld=gold -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_37c2d.dir/src.c.o -MF CMakeFiles/cmTC_37c2d.dir/src.c.o.d -o CMakeFiles/cmTC_37c2d.dir/src.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yzaVJH/src.c
+        clang: warning: argument unused during compilation: '-fuse-ld=gold' [-Wunused-command-line-argument]
+        Linking C executable cmTC_37c2d
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_37c2d.dir/link.txt --verbose=1
+        /usr/bin/clang  -fuse-ld=gold CMakeFiles/cmTC_37c2d.dir/src.c.o -o cmTC_37c2d 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yzaVJH'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "build/_deps/mujoco-src/cmake/MujocoLinkOptions.cmake:50 (check_c_source_compiles)"
+      - "build/_deps/mujoco-src/cmake/MujocoOptions.cmake:85 (get_mujoco_extra_link_options)"
+      - "build/_deps/mujoco-src/CMakeLists.txt:51 (include)"
+    checks:
+      - "Performing Test SUPPORTS_GC_SECTIONS"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-f03cPA"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-f03cPA"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "SUPPORTS_GC_SECTIONS"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-f03cPA'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b7745/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_b7745.dir/build.make CMakeFiles/cmTC_b7745.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-f03cPA'
+        Building C object CMakeFiles/cmTC_b7745.dir/src.c.o
+        /usr/bin/clang -DSUPPORTS_GC_SECTIONS  -fuse-ld=gold -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_b7745.dir/src.c.o -MF CMakeFiles/cmTC_b7745.dir/src.c.o.d -o CMakeFiles/cmTC_b7745.dir/src.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-f03cPA/src.c
+        clang: warning: argument unused during compilation: '-fuse-ld=gold' [-Wunused-command-line-argument]
+        Linking C executable cmTC_b7745
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b7745.dir/link.txt --verbose=1
+        /usr/bin/clang  -fuse-ld=gold CMakeFiles/cmTC_b7745.dir/src.c.o -o cmTC_b7745 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-f03cPA'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "build/_deps/qhull-src/build/CMakeModules/CheckLFS.cmake:19 (check_include_file)"
+      - "build/_deps/qhull-src/CMakeLists.txt:102 (check_lfs)"
+    checks:
+      - "Looking for sys/types.h"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `qhull`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-bFGeK3"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-bFGeK3"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_SYS_TYPES_H"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-bFGeK3'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_315de/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_315de.dir/build.make CMakeFiles/cmTC_315de.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-bFGeK3'
+        Building C object CMakeFiles/cmTC_315de.dir/CheckIncludeFile.c.o
+        /usr/bin/clang -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGE_FILES -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS  -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_315de.dir/CheckIncludeFile.c.o -MF CMakeFiles/cmTC_315de.dir/CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_315de.dir/CheckIncludeFile.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-bFGeK3/CheckIncludeFile.c
+        Linking C executable cmTC_315de
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_315de.dir/link.txt --verbose=1
+        /usr/bin/clang CMakeFiles/cmTC_315de.dir/CheckIncludeFile.c.o -o cmTC_315de 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-bFGeK3'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "build/_deps/qhull-src/build/CMakeModules/CheckLFS.cmake:20 (check_include_file)"
+      - "build/_deps/qhull-src/CMakeLists.txt:102 (check_lfs)"
+    checks:
+      - "Looking for inttypes.h"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `qhull`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fZckyg"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fZckyg"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_INTTYPES_H"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fZckyg'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_0d50b/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_0d50b.dir/build.make CMakeFiles/cmTC_0d50b.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fZckyg'
+        Building C object CMakeFiles/cmTC_0d50b.dir/CheckIncludeFile.c.o
+        /usr/bin/clang -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGE_FILES -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS  -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_0d50b.dir/CheckIncludeFile.c.o -MF CMakeFiles/cmTC_0d50b.dir/CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_0d50b.dir/CheckIncludeFile.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fZckyg/CheckIncludeFile.c
+        Linking C executable cmTC_0d50b
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0d50b.dir/link.txt --verbose=1
+        /usr/bin/clang CMakeFiles/cmTC_0d50b.dir/CheckIncludeFile.c.o -o cmTC_0d50b 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fZckyg'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "build/_deps/qhull-src/build/CMakeModules/CheckLFS.cmake:21 (check_include_file)"
+      - "build/_deps/qhull-src/CMakeLists.txt:102 (check_lfs)"
+    checks:
+      - "Looking for stddef.h"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `qhull`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3sNUW4"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3sNUW4"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_STDDEF_H"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3sNUW4'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c5d58/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_c5d58.dir/build.make CMakeFiles/cmTC_c5d58.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3sNUW4'
+        Building C object CMakeFiles/cmTC_c5d58.dir/CheckIncludeFile.c.o
+        /usr/bin/clang -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGE_FILES -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS  -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_c5d58.dir/CheckIncludeFile.c.o -MF CMakeFiles/cmTC_c5d58.dir/CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_c5d58.dir/CheckIncludeFile.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3sNUW4/CheckIncludeFile.c
+        Linking C executable cmTC_c5d58
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c5d58.dir/link.txt --verbose=1
+        /usr/bin/clang CMakeFiles/cmTC_c5d58.dir/CheckIncludeFile.c.o -o cmTC_c5d58 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3sNUW4'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "build/_deps/qhull-src/build/CMakeModules/CheckLFS.cmake:22 (check_include_file)"
+      - "build/_deps/qhull-src/CMakeLists.txt:102 (check_lfs)"
+    checks:
+      - "Looking for stdint.h"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `qhull`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-CpPo4k"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-CpPo4k"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_STDINT_H"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-CpPo4k'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e0536/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e0536.dir/build.make CMakeFiles/cmTC_e0536.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-CpPo4k'
+        Building C object CMakeFiles/cmTC_e0536.dir/CheckIncludeFile.c.o
+        /usr/bin/clang -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGE_FILES -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS  -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_e0536.dir/CheckIncludeFile.c.o -MF CMakeFiles/cmTC_e0536.dir/CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_e0536.dir/CheckIncludeFile.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-CpPo4k/CheckIncludeFile.c
+        Linking C executable cmTC_e0536
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e0536.dir/link.txt --verbose=1
+        /usr/bin/clang CMakeFiles/cmTC_e0536.dir/CheckIncludeFile.c.o -o cmTC_e0536 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-CpPo4k'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "build/_deps/qhull-src/build/CMakeModules/CheckLFS.cmake:25 (check_type_size)"
+      - "build/_deps/qhull-src/CMakeLists.txt:102 (check_lfs)"
+    checks:
+      - "Check size of off_t"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `qhull`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ZD48b2"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ZD48b2"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_SIZEOF_OFF_T"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ZD48b2'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_00466/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_00466.dir/build.make CMakeFiles/cmTC_00466.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ZD48b2'
+        Building C object CMakeFiles/cmTC_00466.dir/SIZEOF_OFF_T.c.o
+        /usr/bin/clang -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGE_FILES -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS  -fPIE -MD -MT CMakeFiles/cmTC_00466.dir/SIZEOF_OFF_T.c.o -MF CMakeFiles/cmTC_00466.dir/SIZEOF_OFF_T.c.o.d -o CMakeFiles/cmTC_00466.dir/SIZEOF_OFF_T.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ZD48b2/SIZEOF_OFF_T.c
+        Linking C executable cmTC_00466
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_00466.dir/link.txt --verbose=1
+        /usr/bin/clang -rdynamic CMakeFiles/cmTC_00466.dir/SIZEOF_OFF_T.c.o -o cmTC_00466 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-ZD48b2'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "build/_deps/qhull-src/build/CMakeModules/CheckLFS.cmake:27 (check_symbol_exists)"
+      - "build/_deps/qhull-src/CMakeLists.txt:102 (check_lfs)"
+    checks:
+      - "Looking for fseeko"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `qhull`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-cedtjf"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-cedtjf"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_FSEEKO"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-cedtjf'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_dc71c/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_dc71c.dir/build.make CMakeFiles/cmTC_dc71c.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-cedtjf'
+        Building C object CMakeFiles/cmTC_dc71c.dir/CheckSymbolExists.c.o
+        /usr/bin/clang -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGE_FILES -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS  -fPIE -MD -MT CMakeFiles/cmTC_dc71c.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_dc71c.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_dc71c.dir/CheckSymbolExists.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-cedtjf/CheckSymbolExists.c
+        Linking C executable cmTC_dc71c
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_dc71c.dir/link.txt --verbose=1
+        /usr/bin/clang -rdynamic CMakeFiles/cmTC_dc71c.dir/CheckSymbolExists.c.o -o cmTC_dc71c 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-cedtjf'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "build/_deps/qhull-src/build/CMakeModules/CheckLFS.cmake:28 (check_symbol_exists)"
+      - "build/_deps/qhull-src/CMakeLists.txt:102 (check_lfs)"
+    checks:
+      - "Looking for ftello"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `qhull`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-VotcIY"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-VotcIY"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_FTELLO"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-VotcIY'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_4e0f8/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_4e0f8.dir/build.make CMakeFiles/cmTC_4e0f8.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-VotcIY'
+        Building C object CMakeFiles/cmTC_4e0f8.dir/CheckSymbolExists.c.o
+        /usr/bin/clang -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGE_FILES -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS  -fPIE -MD -MT CMakeFiles/cmTC_4e0f8.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_4e0f8.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_4e0f8.dir/CheckSymbolExists.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-VotcIY/CheckSymbolExists.c
+        Linking C executable cmTC_4e0f8
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4e0f8.dir/link.txt --verbose=1
+        /usr/bin/clang -rdynamic CMakeFiles/cmTC_4e0f8.dir/CheckSymbolExists.c.o -o cmTC_4e0f8 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-VotcIY'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "build/_deps/qhull-src/build/CMakeModules/CheckLFS.cmake:34 (check_symbol_exists)"
+      - "build/_deps/qhull-src/CMakeLists.txt:102 (check_lfs)"
+    checks:
+      - "Looking for PRIdMAX"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `qhull`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-DMsvIi"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-DMsvIi"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_PRIDMAX"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-DMsvIi'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_8beed/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_8beed.dir/build.make CMakeFiles/cmTC_8beed.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-DMsvIi'
+        Building C object CMakeFiles/cmTC_8beed.dir/CheckSymbolExists.c.o
+        /usr/bin/clang -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGE_FILES -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS  -fPIE -MD -MT CMakeFiles/cmTC_8beed.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_8beed.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_8beed.dir/CheckSymbolExists.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-DMsvIi/CheckSymbolExists.c
+        Linking C executable cmTC_8beed
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8beed.dir/link.txt --verbose=1
+        /usr/bin/clang -rdynamic CMakeFiles/cmTC_8beed.dir/CheckSymbolExists.c.o -o cmTC_8beed 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-DMsvIi'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/ccd-src/src/CMakeLists.txt:75 (check_cxx_compiler_flag)"
+      - "build/_deps/ccd-src/src/CMakeLists.txt:79 (check_compiler_visibility)"
+    checks:
+      - "Performing Test COMPILER_SUPPORTS_VISIBILITY"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `ccd`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Xef3HX"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Xef3HX"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "COMPILER_SUPPORTS_VISIBILITY"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Xef3HX'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e7e29/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e7e29.dir/build.make CMakeFiles/cmTC_e7e29.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Xef3HX'
+        Building CXX object CMakeFiles/cmTC_e7e29.dir/src.cxx.o
+        /usr/bin/clang++ -DCOMPILER_SUPPORTS_VISIBILITY  -std=c++17 -fPIE   -fvisibility=hidden -MD -MT CMakeFiles/cmTC_e7e29.dir/src.cxx.o -MF CMakeFiles/cmTC_e7e29.dir/src.cxx.o.d -o CMakeFiles/cmTC_e7e29.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Xef3HX/src.cxx
+        Linking CXX executable cmTC_e7e29
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e7e29.dir/link.txt --verbose=1
+        /usr/bin/clang++ CMakeFiles/cmTC_e7e29.dir/src.cxx.o -o cmTC_e7e29 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-Xef3HX'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "build/_deps/abseil-cpp-src/CMake/AbseilDll.cmake:605 (check_cxx_source_compiles)"
+      - "build/_deps/abseil-cpp-src/CMakeLists.txt:86 (include)"
+    checks:
+      - "Performing Test ABSL_INTERNAL_AT_LEAST_CXX17"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `abseil-cpp`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-nDllM5"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-nDllM5"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/abseil-cpp-src/CMake;/home/hussain/excavator_simulator_mujoco/build/_deps/abseil-cpp-src/absl/copts"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "ABSL_INTERNAL_AT_LEAST_CXX17"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-nDllM5'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e51ff/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e51ff.dir/build.make CMakeFiles/cmTC_e51ff.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-nDllM5'
+        Building CXX object CMakeFiles/cmTC_e51ff.dir/src.cxx.o
+        /usr/bin/clang++ -DABSL_INTERNAL_AT_LEAST_CXX17  -std=c++17 -fPIE -MD -MT CMakeFiles/cmTC_e51ff.dir/src.cxx.o -MF CMakeFiles/cmTC_e51ff.dir/src.cxx.o.d -o CMakeFiles/cmTC_e51ff.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-nDllM5/src.cxx
+        Linking CXX executable cmTC_e51ff
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e51ff.dir/link.txt --verbose=1
+        /usr/bin/clang++ CMakeFiles/cmTC_e51ff.dir/src.cxx.o -o cmTC_e51ff 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-nDllM5'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckLibraryExists.cmake:69 (try_compile)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:125 (check_library_exists)"
+    checks:
+      - "Looking for shm_open in rt"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-pJTzTK"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-pJTzTK"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_LIB_RT"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-pJTzTK'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_add93/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_add93.dir/build.make CMakeFiles/cmTC_add93.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-pJTzTK'
+        Building C object CMakeFiles/cmTC_add93.dir/CheckFunctionExists.c.o
+        /usr/bin/clang   -DCHECK_FUNCTION_EXISTS=shm_open -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_add93.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_add93.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_add93.dir/CheckFunctionExists.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-pJTzTK/CheckFunctionExists.c
+        Linking C executable cmTC_add93
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_add93.dir/link.txt --verbose=1
+        /usr/bin/clang  -DCHECK_FUNCTION_EXISTS=shm_open CMakeFiles/cmTC_add93.dir/CheckFunctionExists.c.o -o cmTC_add93  -lrt 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-pJTzTK'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:174 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WALL"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-XjN0O3"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-XjN0O3"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WALL"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-XjN0O3'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3d556/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_3d556.dir/build.make CMakeFiles/cmTC_3d556.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-XjN0O3'
+        Building CXX object CMakeFiles/cmTC_3d556.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WALL  -Wall -std=c++11 -fPIE   -Wall -MD -MT CMakeFiles/cmTC_3d556.dir/src.cxx.o -MF CMakeFiles/cmTC_3d556.dir/src.cxx.o.d -o CMakeFiles/cmTC_3d556.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-XjN0O3/src.cxx
+        Linking CXX executable cmTC_3d556
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3d556.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall CMakeFiles/cmTC_3d556.dir/src.cxx.o -o cmTC_3d556 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-XjN0O3'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:175 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WEXTRA"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-lIzjif"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-lIzjif"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WEXTRA"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-lIzjif'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_1df5d/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_1df5d.dir/build.make CMakeFiles/cmTC_1df5d.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-lIzjif'
+        Building CXX object CMakeFiles/cmTC_1df5d.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WEXTRA  -Wall  -Wextra -std=c++11 -fPIE   -Wextra -MD -MT CMakeFiles/cmTC_1df5d.dir/src.cxx.o -MF CMakeFiles/cmTC_1df5d.dir/src.cxx.o.d -o CMakeFiles/cmTC_1df5d.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-lIzjif/src.cxx
+        Linking CXX executable cmTC_1df5d
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1df5d.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra CMakeFiles/cmTC_1df5d.dir/src.cxx.o -o cmTC_1df5d 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-lIzjif'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:176 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WSHADOW"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-5G3Ws2"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-5G3Ws2"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WSHADOW"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-5G3Ws2'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e619e/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e619e.dir/build.make CMakeFiles/cmTC_e619e.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-5G3Ws2'
+        Building CXX object CMakeFiles/cmTC_e619e.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WSHADOW  -Wall  -Wextra  -Wshadow -std=c++11 -fPIE   -Wshadow -MD -MT CMakeFiles/cmTC_e619e.dir/src.cxx.o -MF CMakeFiles/cmTC_e619e.dir/src.cxx.o.d -o CMakeFiles/cmTC_e619e.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-5G3Ws2/src.cxx
+        Linking CXX executable cmTC_e619e
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e619e.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow CMakeFiles/cmTC_e619e.dir/src.cxx.o -o cmTC_e619e 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-5G3Ws2'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:177 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WFLOAT_EQUAL"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MwBcb3"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MwBcb3"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WFLOAT_EQUAL"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MwBcb3'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_8721d/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_8721d.dir/build.make CMakeFiles/cmTC_8721d.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MwBcb3'
+        Building CXX object CMakeFiles/cmTC_8721d.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WFLOAT_EQUAL  -Wall  -Wextra  -Wshadow  -Wfloat-equal -std=c++11 -fPIE   -Wfloat-equal -MD -MT CMakeFiles/cmTC_8721d.dir/src.cxx.o -MF CMakeFiles/cmTC_8721d.dir/src.cxx.o.d -o CMakeFiles/cmTC_8721d.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MwBcb3/src.cxx
+        Linking CXX executable cmTC_8721d
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8721d.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal CMakeFiles/cmTC_8721d.dir/src.cxx.o -o cmTC_8721d 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MwBcb3'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:179 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WERROR"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-M0kNxd"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-M0kNxd"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WERROR"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-M0kNxd'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_41624/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_41624.dir/build.make CMakeFiles/cmTC_41624.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-M0kNxd'
+        Building CXX object CMakeFiles/cmTC_41624.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WERROR  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror -std=c++11 -fPIE   -Werror -MD -MT CMakeFiles/cmTC_41624.dir/src.cxx.o -MF CMakeFiles/cmTC_41624.dir/src.cxx.o.d -o CMakeFiles/cmTC_41624.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-M0kNxd/src.cxx
+        Linking CXX executable cmTC_41624
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_41624.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror CMakeFiles/cmTC_41624.dir/src.cxx.o -o cmTC_41624 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-M0kNxd'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:183 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WSUGGEST_OVERRIDE"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3zEunx"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3zEunx"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WSUGGEST_OVERRIDE"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3zEunx'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ecea3/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_ecea3.dir/build.make CMakeFiles/cmTC_ecea3.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3zEunx'
+        Building CXX object CMakeFiles/cmTC_ecea3.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WSUGGEST_OVERRIDE  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override -std=c++11 -fPIE   -Wsuggest-override -MD -MT CMakeFiles/cmTC_ecea3.dir/src.cxx.o -MF CMakeFiles/cmTC_ecea3.dir/src.cxx.o.d -o CMakeFiles/cmTC_ecea3.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3zEunx/src.cxx
+        Linking CXX executable cmTC_ecea3
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ecea3.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override CMakeFiles/cmTC_ecea3.dir/src.cxx.o -o cmTC_ecea3 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-3zEunx'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:185 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_PEDANTIC"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NYMas7"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NYMas7"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_PEDANTIC"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NYMas7'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_fbe54/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_fbe54.dir/build.make CMakeFiles/cmTC_fbe54.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NYMas7'
+        Building CXX object CMakeFiles/cmTC_fbe54.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_PEDANTIC  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic -std=c++11 -fPIE   -pedantic -MD -MT CMakeFiles/cmTC_fbe54.dir/src.cxx.o -MF CMakeFiles/cmTC_fbe54.dir/src.cxx.o.d -o CMakeFiles/cmTC_fbe54.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NYMas7/src.cxx
+        Linking CXX executable cmTC_fbe54
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_fbe54.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic CMakeFiles/cmTC_fbe54.dir/src.cxx.o -o cmTC_fbe54 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NYMas7'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:186 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_PEDANTIC_ERRORS"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-hBmflK"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-hBmflK"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_PEDANTIC_ERRORS"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-hBmflK'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_f56d1/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_f56d1.dir/build.make CMakeFiles/cmTC_f56d1.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-hBmflK'
+        Building CXX object CMakeFiles/cmTC_f56d1.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_PEDANTIC_ERRORS  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors -std=c++11 -fPIE   -pedantic-errors -MD -MT CMakeFiles/cmTC_f56d1.dir/src.cxx.o -MF CMakeFiles/cmTC_f56d1.dir/src.cxx.o.d -o CMakeFiles/cmTC_f56d1.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-hBmflK/src.cxx
+        Linking CXX executable cmTC_f56d1
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_f56d1.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors CMakeFiles/cmTC_f56d1.dir/src.cxx.o -o cmTC_f56d1 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-hBmflK'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:187 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WSHORTEN_64_TO_32"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-S7cPEz"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-S7cPEz"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WSHORTEN_64_TO_32"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-S7cPEz'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_1883a/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_1883a.dir/build.make CMakeFiles/cmTC_1883a.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-S7cPEz'
+        Building CXX object CMakeFiles/cmTC_1883a.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WSHORTEN_64_TO_32  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32 -std=c++11 -fPIE   -Wshorten-64-to-32 -MD -MT CMakeFiles/cmTC_1883a.dir/src.cxx.o -MF CMakeFiles/cmTC_1883a.dir/src.cxx.o.d -o CMakeFiles/cmTC_1883a.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-S7cPEz/src.cxx
+        Linking CXX executable cmTC_1883a
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1883a.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32 CMakeFiles/cmTC_1883a.dir/src.cxx.o -o cmTC_1883a 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-S7cPEz'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:188 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_FSTRICT_ALIASING"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fD8b7W"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fD8b7W"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_FSTRICT_ALIASING"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fD8b7W'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e8f5b/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e8f5b.dir/build.make CMakeFiles/cmTC_e8f5b.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fD8b7W'
+        Building CXX object CMakeFiles/cmTC_e8f5b.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_FSTRICT_ALIASING  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing -std=c++11 -fPIE   -fstrict-aliasing -MD -MT CMakeFiles/cmTC_e8f5b.dir/src.cxx.o -MF CMakeFiles/cmTC_e8f5b.dir/src.cxx.o.d -o CMakeFiles/cmTC_e8f5b.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fD8b7W/src.cxx
+        Linking CXX executable cmTC_e8f5b
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e8f5b.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing CMakeFiles/cmTC_e8f5b.dir/src.cxx.o -o cmTC_e8f5b 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-fD8b7W'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:191 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WNO_DEPRECATED_DECLARATIONS"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-eBgLiD"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-eBgLiD"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WNO_DEPRECATED_DECLARATIONS"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-eBgLiD'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3255b/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_3255b.dir/build.make CMakeFiles/cmTC_3255b.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-eBgLiD'
+        Building CXX object CMakeFiles/cmTC_3255b.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WNO_DEPRECATED_DECLARATIONS  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations -std=c++11 -fPIE   -Wno-deprecated-declarations -MD -MT CMakeFiles/cmTC_3255b.dir/src.cxx.o -MF CMakeFiles/cmTC_3255b.dir/src.cxx.o.d -o CMakeFiles/cmTC_3255b.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-eBgLiD/src.cxx
+        Linking CXX executable cmTC_3255b
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3255b.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations CMakeFiles/cmTC_3255b.dir/src.cxx.o -o cmTC_3255b 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-eBgLiD'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:200 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WNO_DEPRECATED"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-2ZEu2D"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-2ZEu2D"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WNO_DEPRECATED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-2ZEu2D'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7c91f/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_7c91f.dir/build.make CMakeFiles/cmTC_7c91f.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-2ZEu2D'
+        Building CXX object CMakeFiles/cmTC_7c91f.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WNO_DEPRECATED  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated -std=c++11 -fPIE   -Wno-deprecated -MD -MT CMakeFiles/cmTC_7c91f.dir/src.cxx.o -MF CMakeFiles/cmTC_7c91f.dir/src.cxx.o.d -o CMakeFiles/cmTC_7c91f.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-2ZEu2D/src.cxx
+        Linking CXX executable cmTC_7c91f
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7c91f.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated CMakeFiles/cmTC_7c91f.dir/src.cxx.o -o cmTC_7c91f 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-2ZEu2D'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:208 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WSTRICT_ALIASING"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-crrzTu"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-crrzTu"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WSTRICT_ALIASING"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-crrzTu'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_a6bde/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_a6bde.dir/build.make CMakeFiles/cmTC_a6bde.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-crrzTu'
+        Building CXX object CMakeFiles/cmTC_a6bde.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WSTRICT_ALIASING  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing -std=c++11 -fPIE   -Wstrict-aliasing -MD -MT CMakeFiles/cmTC_a6bde.dir/src.cxx.o -MF CMakeFiles/cmTC_a6bde.dir/src.cxx.o.d -o CMakeFiles/cmTC_a6bde.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-crrzTu/src.cxx
+        Linking CXX executable cmTC_a6bde
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_a6bde.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing CMakeFiles/cmTC_a6bde.dir/src.cxx.o -o cmTC_a6bde 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-crrzTu'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:213 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WD654"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-b80QDO"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-b80QDO"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WD654"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-b80QDO'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_8c317/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_8c317.dir/build.make CMakeFiles/cmTC_8c317.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-b80QDO'
+        Building CXX object CMakeFiles/cmTC_8c317.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WD654  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -wd654 -std=c++11 -fPIE   -wd654 -MD -MT CMakeFiles/cmTC_8c317.dir/src.cxx.o -MF CMakeFiles/cmTC_8c317.dir/src.cxx.o.d -o CMakeFiles/cmTC_8c317.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-b80QDO/src.cxx
+        clang++: error: unknown argument: '-wd654'
+        clang++: error: unknown argument: '-wd654'
+        gmake[1]: *** [CMakeFiles/cmTC_8c317.dir/build.make:79: CMakeFiles/cmTC_8c317.dir/src.cxx.o] Error 1
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-b80QDO'
+        gmake: *** [Makefile:127: cmTC_8c317/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:214 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_WTHREAD_SAFETY"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-jgxLSp"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-jgxLSp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_WTHREAD_SAFETY"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-jgxLSp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3e296/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_3e296.dir/build.make CMakeFiles/cmTC_3e296.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-jgxLSp'
+        Building CXX object CMakeFiles/cmTC_3e296.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_WTHREAD_SAFETY  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety -std=c++11 -fPIE   -Wthread-safety -MD -MT CMakeFiles/cmTC_3e296.dir/src.cxx.o -MF CMakeFiles/cmTC_3e296.dir/src.cxx.o.d -o CMakeFiles/cmTC_3e296.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-jgxLSp/src.cxx
+        Linking CXX executable cmTC_3e296
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3e296.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety CMakeFiles/cmTC_3e296.dir/src.cxx.o -o cmTC_3e296 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-jgxLSp'
+        
+      exitCode: 0
+  -
+    kind: "try_run-v1"
+    backtrace:
+      - "build/_deps/benchmark-src/cmake/CXXFeatureCheck.cmake:57 (try_run)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:216 (cxx_feature_check)"
+    checks:
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "COMPILE_HAVE_THREAD_SAFETY_ATTRIBUTES"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_cc389/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_cc389.dir/build.make CMakeFiles/cmTC_cc389.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_cc389.dir/thread_safety_attributes.cpp.o
+        /usr/bin/clang++  -I/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/include -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  -std=c++11 -fPIE -MD -MT CMakeFiles/cmTC_cc389.dir/thread_safety_attributes.cpp.o -MF CMakeFiles/cmTC_cc389.dir/thread_safety_attributes.cpp.o.d -o CMakeFiles/cmTC_cc389.dir/thread_safety_attributes.cpp.o -c /home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/thread_safety_attributes.cpp
+        Linking CXX executable cmTC_cc389
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_cc389.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  CMakeFiles/cmTC_cc389.dir/thread_safety_attributes.cpp.o -o cmTC_cc389 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        
+      exitCode: 0
+    runResult:
+      variable: "RUN_HAVE_THREAD_SAFETY_ATTRIBUTES"
+      cached: true
+      stdout: |
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:34 (cmake_check_compiler_flag)"
+      - "build/_deps/benchmark-src/cmake/AddCXXCompilerFlag.cmake:34 (check_cxx_compiler_flag)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:265 (add_cxx_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_CXX_FLAG_COVERAGE"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-N93zw1"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-N93zw1"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "HAVE_CXX_FLAG_COVERAGE"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-N93zw1'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_955e1/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_955e1.dir/build.make CMakeFiles/cmTC_955e1.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-N93zw1'
+        Building CXX object CMakeFiles/cmTC_955e1.dir/src.cxx.o
+        /usr/bin/clang++ -DHAVE_CXX_FLAG_COVERAGE  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  --coverage -std=c++11 -fPIE   --coverage -MD -MT CMakeFiles/cmTC_955e1.dir/src.cxx.o -MF CMakeFiles/cmTC_955e1.dir/src.cxx.o.d -o CMakeFiles/cmTC_955e1.dir/src.cxx.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-N93zw1/src.cxx
+        Linking CXX executable cmTC_955e1
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_955e1.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  --coverage CMakeFiles/cmTC_955e1.dir/src.cxx.o -o cmTC_955e1 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-N93zw1'
+        
+      exitCode: 0
+  -
+    kind: "try_run-v1"
+    backtrace:
+      - "build/_deps/benchmark-src/cmake/CXXFeatureCheck.cmake:57 (try_run)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:294 (cxx_feature_check)"
+    checks:
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "COMPILE_HAVE_STD_REGEX"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_beb2b/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_beb2b.dir/build.make CMakeFiles/cmTC_beb2b.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_beb2b.dir/std_regex.cpp.o
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  -std=c++11 -fPIE -MD -MT CMakeFiles/cmTC_beb2b.dir/std_regex.cpp.o -MF CMakeFiles/cmTC_beb2b.dir/std_regex.cpp.o.d -o CMakeFiles/cmTC_beb2b.dir/std_regex.cpp.o -c /home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/std_regex.cpp
+        Linking CXX executable cmTC_beb2b
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_beb2b.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  CMakeFiles/cmTC_beb2b.dir/std_regex.cpp.o -o cmTC_beb2b 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        
+      exitCode: 0
+    runResult:
+      variable: "RUN_HAVE_STD_REGEX"
+      cached: true
+      stdout: |
+      exitCode: 0
+  -
+    kind: "try_run-v1"
+    backtrace:
+      - "build/_deps/benchmark-src/cmake/CXXFeatureCheck.cmake:57 (try_run)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:295 (cxx_feature_check)"
+    checks:
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "COMPILE_HAVE_GNU_POSIX_REGEX"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_23501/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_23501.dir/build.make CMakeFiles/cmTC_23501.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_23501.dir/gnu_posix_regex.cpp.o
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  -std=c++11 -fPIE -MD -MT CMakeFiles/cmTC_23501.dir/gnu_posix_regex.cpp.o -MF CMakeFiles/cmTC_23501.dir/gnu_posix_regex.cpp.o.d -o CMakeFiles/cmTC_23501.dir/gnu_posix_regex.cpp.o -c /home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/gnu_posix_regex.cpp
+        /home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/gnu_posix_regex.cpp:1:10: fatal error: 'gnuregex.h' file not found
+            1 | #include <gnuregex.h>
+              |          ^~~~~~~~~~~~
+        1 error generated.
+        gmake[1]: *** [CMakeFiles/cmTC_23501.dir/build.make:79: CMakeFiles/cmTC_23501.dir/gnu_posix_regex.cpp.o] Error 1
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        gmake: *** [Makefile:127: cmTC_23501/fast] Error 2
+        
+      exitCode: 2
+    runResult:
+      variable: "RUN_HAVE_GNU_POSIX_REGEX"
+      cached: true
+  -
+    kind: "try_run-v1"
+    backtrace:
+      - "build/_deps/benchmark-src/cmake/CXXFeatureCheck.cmake:57 (try_run)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:296 (cxx_feature_check)"
+    checks:
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "COMPILE_HAVE_POSIX_REGEX"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c7f60/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_c7f60.dir/build.make CMakeFiles/cmTC_c7f60.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_c7f60.dir/posix_regex.cpp.o
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  -std=c++11 -fPIE -MD -MT CMakeFiles/cmTC_c7f60.dir/posix_regex.cpp.o -MF CMakeFiles/cmTC_c7f60.dir/posix_regex.cpp.o.d -o CMakeFiles/cmTC_c7f60.dir/posix_regex.cpp.o -c /home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/posix_regex.cpp
+        Linking CXX executable cmTC_c7f60
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c7f60.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  CMakeFiles/cmTC_c7f60.dir/posix_regex.cpp.o -o cmTC_c7f60 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        
+      exitCode: 0
+    runResult:
+      variable: "RUN_HAVE_POSIX_REGEX"
+      cached: true
+      stdout: |
+      exitCode: 0
+  -
+    kind: "try_run-v1"
+    backtrace:
+      - "build/_deps/benchmark-src/cmake/CXXFeatureCheck.cmake:57 (try_run)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:305 (cxx_feature_check)"
+    checks:
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "COMPILE_HAVE_STEADY_CLOCK"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b6129/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_b6129.dir/build.make CMakeFiles/cmTC_b6129.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_b6129.dir/steady_clock.cpp.o
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  -std=c++11 -fPIE -MD -MT CMakeFiles/cmTC_b6129.dir/steady_clock.cpp.o -MF CMakeFiles/cmTC_b6129.dir/steady_clock.cpp.o.d -o CMakeFiles/cmTC_b6129.dir/steady_clock.cpp.o -c /home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/steady_clock.cpp
+        Linking CXX executable cmTC_b6129
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b6129.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  CMakeFiles/cmTC_b6129.dir/steady_clock.cpp.o -o cmTC_b6129 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        
+      exitCode: 0
+    runResult:
+      variable: "RUN_HAVE_STEADY_CLOCK"
+      cached: true
+      stdout: |
+      exitCode: 0
+  -
+    kind: "try_run-v1"
+    backtrace:
+      - "build/_deps/benchmark-src/cmake/CXXFeatureCheck.cmake:57 (try_run)"
+      - "build/_deps/benchmark-src/CMakeLists.txt:309 (cxx_feature_check)"
+    checks:
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `benchmark`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_CXX_FLAGS: "  -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/Modules;/home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "COMPILE_HAVE_PTHREAD_AFFINITY"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d81f5/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_d81f5.dir/build.make CMakeFiles/cmTC_d81f5.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_d81f5.dir/pthread_affinity.cpp.o
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  -std=c++11 -fPIE -MD -MT CMakeFiles/cmTC_d81f5.dir/pthread_affinity.cpp.o -MF CMakeFiles/cmTC_d81f5.dir/pthread_affinity.cpp.o.d -o CMakeFiles/cmTC_d81f5.dir/pthread_affinity.cpp.o -c /home/hussain/excavator_simulator_mujoco/build/_deps/benchmark-src/cmake/pthread_affinity.cpp
+        Linking CXX executable cmTC_d81f5
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d81f5.dir/link.txt --verbose=1
+        /usr/bin/clang++   -Wall  -Wextra  -Wshadow  -Wfloat-equal  -Werror  -Wsuggest-override  -pedantic  -pedantic-errors  -Wshorten-64-to-32  -fstrict-aliasing  -Wno-deprecated-declarations  -Wno-deprecated  -Wstrict-aliasing  -Wthread-safety  CMakeFiles/cmTC_d81f5.dir/pthread_affinity.cpp.o -o cmTC_d81f5 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeTmp'
+        
+      exitCode: 0
+    runResult:
+      variable: "RUN_HAVE_PTHREAD_AFFINITY"
+      cached: true
+      stdout: |
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckLibraryExists.cmake:69 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindX11.cmake:682 (check_library_exists)"
+      - "build/_deps/glfw3-src/CMakeLists.txt:208 (find_package)"
+    checks:
+      - "Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `glfw3`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MN1bT6"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MN1bT6"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/../cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/glfw3-src/CMake/modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "X11_LIB_X11_SOLO"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MN1bT6'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_663ae/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_663ae.dir/build.make CMakeFiles/cmTC_663ae.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MN1bT6'
+        Building C object CMakeFiles/cmTC_663ae.dir/CheckFunctionExists.c.o
+        /usr/bin/clang   -DCHECK_FUNCTION_EXISTS=XOpenDisplay -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_663ae.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_663ae.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_663ae.dir/CheckFunctionExists.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MN1bT6/CheckFunctionExists.c
+        Linking C executable cmTC_663ae
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_663ae.dir/link.txt --verbose=1
+        /usr/bin/clang  -DCHECK_FUNCTION_EXISTS=XOpenDisplay CMakeFiles/cmTC_663ae.dir/CheckFunctionExists.c.o -o cmTC_663ae  /usr/lib/x86_64-linux-gnu/libX11.so /usr/lib/x86_64-linux-gnu/libXext.so 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-MN1bT6'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckFunctionExists.cmake:86 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindX11.cmake:697 (check_function_exists)"
+      - "build/_deps/glfw3-src/CMakeLists.txt:208 (find_package)"
+    checks:
+      - "Looking for gethostbyname"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `glfw3`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NRjaai"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NRjaai"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/../cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/glfw3-src/CMake/modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "CMAKE_HAVE_GETHOSTBYNAME"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NRjaai'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_49a40/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_49a40.dir/build.make CMakeFiles/cmTC_49a40.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NRjaai'
+        Building C object CMakeFiles/cmTC_49a40.dir/CheckFunctionExists.c.o
+        /usr/bin/clang   -DCHECK_FUNCTION_EXISTS=gethostbyname -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_49a40.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_49a40.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_49a40.dir/CheckFunctionExists.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NRjaai/CheckFunctionExists.c
+        Linking C executable cmTC_49a40
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_49a40.dir/link.txt --verbose=1
+        /usr/bin/clang  -DCHECK_FUNCTION_EXISTS=gethostbyname CMakeFiles/cmTC_49a40.dir/CheckFunctionExists.c.o -o cmTC_49a40 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-NRjaai'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckFunctionExists.cmake:86 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindX11.cmake:711 (check_function_exists)"
+      - "build/_deps/glfw3-src/CMakeLists.txt:208 (find_package)"
+    checks:
+      - "Looking for connect"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `glfw3`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-aYPIPm"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-aYPIPm"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/../cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/glfw3-src/CMake/modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "CMAKE_HAVE_CONNECT"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-aYPIPm'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c6823/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_c6823.dir/build.make CMakeFiles/cmTC_c6823.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-aYPIPm'
+        Building C object CMakeFiles/cmTC_c6823.dir/CheckFunctionExists.c.o
+        /usr/bin/clang   -DCHECK_FUNCTION_EXISTS=connect -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_c6823.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_c6823.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_c6823.dir/CheckFunctionExists.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-aYPIPm/CheckFunctionExists.c
+        Linking C executable cmTC_c6823
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c6823.dir/link.txt --verbose=1
+        /usr/bin/clang  -DCHECK_FUNCTION_EXISTS=connect CMakeFiles/cmTC_c6823.dir/CheckFunctionExists.c.o -o cmTC_c6823 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-aYPIPm'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckFunctionExists.cmake:86 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindX11.cmake:720 (check_function_exists)"
+      - "build/_deps/glfw3-src/CMakeLists.txt:208 (find_package)"
+    checks:
+      - "Looking for remove"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `glfw3`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yaDnTq"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yaDnTq"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/../cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/glfw3-src/CMake/modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "CMAKE_HAVE_REMOVE"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yaDnTq'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_699fc/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_699fc.dir/build.make CMakeFiles/cmTC_699fc.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yaDnTq'
+        Building C object CMakeFiles/cmTC_699fc.dir/CheckFunctionExists.c.o
+        /usr/bin/clang   -DCHECK_FUNCTION_EXISTS=remove -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_699fc.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_699fc.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_699fc.dir/CheckFunctionExists.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yaDnTq/CheckFunctionExists.c
+        Linking C executable cmTC_699fc
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_699fc.dir/link.txt --verbose=1
+        /usr/bin/clang  -DCHECK_FUNCTION_EXISTS=remove CMakeFiles/cmTC_699fc.dir/CheckFunctionExists.c.o -o cmTC_699fc 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-yaDnTq'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckFunctionExists.cmake:86 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindX11.cmake:729 (check_function_exists)"
+      - "build/_deps/glfw3-src/CMakeLists.txt:208 (find_package)"
+    checks:
+      - "Looking for shmat"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `glfw3`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-kdTgtG"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-kdTgtG"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/../cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/glfw3-src/CMake/modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "CMAKE_HAVE_SHMAT"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-kdTgtG'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ab9fd/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_ab9fd.dir/build.make CMakeFiles/cmTC_ab9fd.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-kdTgtG'
+        Building C object CMakeFiles/cmTC_ab9fd.dir/CheckFunctionExists.c.o
+        /usr/bin/clang   -DCHECK_FUNCTION_EXISTS=shmat -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_ab9fd.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_ab9fd.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_ab9fd.dir/CheckFunctionExists.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-kdTgtG/CheckFunctionExists.c
+        Linking C executable cmTC_ab9fd
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ab9fd.dir/link.txt --verbose=1
+        /usr/bin/clang  -DCHECK_FUNCTION_EXISTS=shmat CMakeFiles/cmTC_ab9fd.dir/CheckFunctionExists.c.o -o cmTC_ab9fd 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-kdTgtG'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckLibraryExists.cmake:69 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindX11.cmake:739 (check_library_exists)"
+      - "build/_deps/glfw3-src/CMakeLists.txt:208 (find_package)"
+    checks:
+      - "Looking for IceConnectionNumber in ICE"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `glfw3`"
+      - "mujoco::FindOrFetch: Using FetchContent to retrieve `mujoco`"
+    directories:
+      source: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-rIPLyz"
+      binary: "/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-rIPLyz"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/usr/bin/clang-scan-deps-18"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/hussain/excavator_simulator_mujoco/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/mujoco-src/simulate/../cmake;/home/hussain/excavator_simulator_mujoco/build/_deps/glfw3-src/CMake/modules"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "CMAKE_LIB_ICE_HAS_ICECONNECTIONNUMBER"
+      cached: true
+      stdout: |
+        Change Dir: '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-rIPLyz'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ed1f6/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_ed1f6.dir/build.make CMakeFiles/cmTC_ed1f6.dir/build
+        gmake[1]: Entering directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-rIPLyz'
+        Building C object CMakeFiles/cmTC_ed1f6.dir/CheckFunctionExists.c.o
+        /usr/bin/clang   -DCHECK_FUNCTION_EXISTS=IceConnectionNumber -std=c11 -fPIE -MD -MT CMakeFiles/cmTC_ed1f6.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_ed1f6.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_ed1f6.dir/CheckFunctionExists.c.o -c /home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-rIPLyz/CheckFunctionExists.c
+        Linking C executable cmTC_ed1f6
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ed1f6.dir/link.txt --verbose=1
+        /usr/bin/clang  -DCHECK_FUNCTION_EXISTS=IceConnectionNumber CMakeFiles/cmTC_ed1f6.dir/CheckFunctionExists.c.o -o cmTC_ed1f6  -lICE 
+        gmake[1]: Leaving directory '/home/hussain/excavator_simulator_mujoco/build/CMakeFiles/CMakeScratch/TryCompile-rIPLyz'
+        
+      exitCode: 0
+...
