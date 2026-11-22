@@ -9,6 +9,7 @@
   </default>
   <visual>
     <headlight ambient="0.35 0.35 0.35" diffuse="0.65 0.65 0.65" specular="0.2 0.2 0.2" />
+    <global offwidth="640" offheight="480" />
   </visual>
   <asset>
     <texture name="floor" type="2d" file="floor_texture.png" />
@@ -123,9 +124,12 @@
               <geom name="bucket_col_top" type="box" pos="0.16482470610229977 -0.0037759079561870187 0.10467246176505679" size="0.27380683500105774 0.32529198008024873 0.03" contype="2" conaffinity="2" friction="1.2 0.02 0.001" rgba="0 1 0 0.0" />
               <geom name="bucket_col_left" type="box" pos="0.2643908279208662 0.3142873614556117 -0.4696317482204105" size="0.4231560177289073 0.03 0.6125911573178318" contype="2" conaffinity="2" friction="1.2 0.02 0.001" rgba="0 1 0 0.0" />
               <geom name="bucket_col_right" type="box" pos="0.2643908279208662 -0.3218391773679858 -0.4696317482204105" size="0.4231560177289073 0.03 0.6125911573178318" contype="2" conaffinity="2" friction="1.2 0.02 0.001" rgba="0 1 0 0.0" />
+              <site name="bucket_tip" pos="0.0 0.0 -0.25" size="0.03" rgba="1 0.2 0.2 0.8" />
             </body>
           </body>
+          <camera name="boom_cam" pos="1.60 0.0 -0.25" xyaxes="0 -1 0 0.55 0 0.83" fovy="60" />
         </body>
+        <camera name="cab_cam" pos="0.65 -0.35 1.35" xyaxes="0 -1 0 0.35 0 0.94" fovy="65" />
       </body>
     </body>
     <body name="dump_hopper" pos="0.5 3.8 0.0">
@@ -147,6 +151,7 @@
       <freejoint />
       <geom name="boulder_3_geom" type="ellipsoid" size="0.28 0.24 0.19" mass="250" contype="3" conaffinity="3" rgba="0.50 0.46 0.40 1" friction="0.95 0.02 0.001" solref="0.02 1.0" solimp="0.9 0.95 0.001" />
     </body>
+    <camera name="site_cam" pos="6.8 -4.2 4.2" xyaxes="0.62 0.78 0 -0.45 0.36 0.82" fovy="55" />
   </worldbody>
   <equality>
     <connect body1="chassis piston rod" body2="boom" anchor="1.336 0 0" />
