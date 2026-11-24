@@ -13,7 +13,7 @@ class ExcavatorJacobianIK:
         ("Bucket", "arm piston rod"),
     ]
 
-    def __init__(self, model: mujoco.MjModel, site_name: str = "bucket_tip", damping: float = 0.04):
+    def __init__(self, model: mujoco.MjModel, site_name: str = "bucket_tip", damping: float = 0.07):
         self.model = model
         self.damping = float(damping)
         self.site_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, site_name)
@@ -87,8 +87,8 @@ class ExcavatorJacobianIK:
         data: mujoco.MjData,
         target_xyz: np.ndarray,
         current_targets: dict[str, float] | None = None,
-        max_cart_step: float = 0.025,
-        max_joint_step: float = 0.03,
+        max_cart_step: float = 0.010,
+        max_joint_step: float = 0.012,
     ) -> tuple[dict[str, float], float]:
         """Compute one trapezoidal-capped DLS IK step toward target_xyz."""
         curr_xyz = self.get_bucket_pos(data)

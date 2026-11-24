@@ -1,24 +1,23 @@
 #!/usr/bin/env python3
-import time
-import math
+import sys, time, math, random
 import numpy as np
 import rclpy
 from rclpy.node import Node
-from sensor_msgs.msg import JointState
-from geometry_msgs.msg import PoseStamped, PointStamped, Twist
+from sensor_msgs.msg import JointState, Image
+from geometry_msgs.msg import PoseStamped, PointStamped, Twist, PoseArray, Pose
 from std_msgs.msg import String, Bool, Float32, Float32MultiArray
 import mujoco
 import mujoco.viewer
 from excavator_ik import ExcavatorJacobianIK
 
-HOLD_KP = 18.0
+HOLD_KP = 28.0
 CMD_TIMEOUT_SEC = 0.5
+CAM_W, CAM_H = 640, 480
 
 
 class ExcavatorROS2Bridge(Node):
     def __init__(self, xml_path: str = "model/excavator/excavator_flat.xml"):
         super().__init__("excavator_ros2_node")
-
         self.model = mujoco.MjModel.from_xml_path(xml_path)
         self.data = mujoco.MjData(self.model)
         mujoco.mj_step(self.model, self.data)
@@ -44,23 +43,35 @@ class ExcavatorROS2Bridge(Node):
         self.pub_qpos_ids = [int(self.model.joint(n).qposadr.item()) for n in self.pub_joint_names]
         self.pub_qvel_ids = [int(self.model.joint(n).dofadr.item()) for n in self.pub_joint_names]
 
+        self.init_qpos = self.data.qpos.copy()
+        self.init_qvel = self.data.qvel.copy()
         self.target_pos = {k: float(self.data.qpos[self.qpos_ids[k]]) for k in self.arm_joints}
-        self.cmd_v_lin = 0.0
-        self.cmd_w_yaw = 0.0
-        self.last_cmd_time = 0.0
+        self.cmd_v_lin, self.cmd_w_yaw, self.last_cmd_time = 0.0, 0.0, 0.0
         self.manual_arm_vel = [0.0, 0.0, 0.0, 0.0]
         self.last_arm_cmd_time = 0.0
         self.bucket_curl_override = None
-
         self.autonomy_state = "MANUAL_READY"
         self.latest_bucket_target = None
         self.ik = ExcavatorJacobianIK(self.model)
         self.ik_step_counter = 0
+        self.lighting_mode = "day"
 
+        self.renderer = mujoco.Renderer(self.model, height=CAM_H, width=CAM_W)
+        self.cam_names = [
+            c for c in ("cab_cam", "boom_cam", "site_cam")
+            if mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_CAMERA, c) != -1
+        ]
+        self.cam_pubs = {
+            "cab_cam": self.create_publisher(Image, "/camera/cab/image_raw", 2),
+            "boom_cam": self.create_publisher(Image, "/camera/boom/image_raw", 2),
+            "site_cam": self.create_publisher(Image, "/camera/site/image_raw", 2),
+        }
         self.set_safety_beacon(False)
 
         self.joint_pub = self.create_publisher(JointState, "/joint_states", 10)
+        self.target_pub = self.create_publisher(Float32MultiArray, "/joint_targets", 10)
         self.bucket_pub = self.create_publisher(PoseStamped, "/bucket_pose", 10)
+        self.boulder_pub = self.create_publisher(PoseArray, "/boulder_poses", 10)
         self.state_pub = self.create_publisher(String, "/autonomy_state", 10)
 
         self.create_subscription(Twist, "/cmd_vel", self.on_cmd_vel, 10)
@@ -68,17 +79,55 @@ class ExcavatorROS2Bridge(Node):
         self.create_subscription(Bool, "/auto_dig_trigger", self.on_auto_dig_trigger, 10)
         self.create_subscription(Float32MultiArray, "/manual_arm_vel", self.on_manual_arm_vel, 10)
         self.create_subscription(Float32, "/bucket_curl_override", self.on_bucket_curl_override, 10)
+        self.create_subscription(Bool, "/reset_episode", self.on_reset_episode, 10)
+        self.create_subscription(String, "/set_lighting", self.on_set_lighting, 10)
 
         self.create_timer(0.02, self.publish_telemetry)
-        self.get_logger().info("Excavator ROS 2 Jazzy bridge active (IK + 6-stage FSM ready)")
+        self.cam_rr_idx = 0
+        self.create_timer(0.025, self.publish_cameras)
+        self.get_logger().info(f"Single-process 640x480 bridge active | cams={self.cam_names}")
 
     def set_safety_beacon(self, is_autonomous: bool):
         if self.beacon_geom_id != -1:
-            self.model.geom_rgba[self.beacon_geom_id] = [0.0, 1.0, 0.3, 1.0] if is_autonomous else [1.0, 0.65, 0.0, 1.0]
+            self.model.geom_rgba[self.beacon_geom_id] = [0.1, 0.95, 0.2, 1.0] if is_autonomous else [1.0, 0.65, 0.0, 1.0]
+
+    def on_set_lighting(self, msg: String):
+        mode = msg.data.strip().lower()
+        if mode not in ("day", "night"):
+            return
+        self.lighting_mode = mode
+        is_day = (mode == "day")
+        for i in range(self.model.nlight):
+            self.model.light_diffuse[i] = [0.95, 0.95, 0.92] if is_day else [0.22, 0.26, 0.36]
+            self.model.light_ambient[i] = [0.55, 0.55, 0.55] if is_day else [0.12, 0.14, 0.20]
+        self.get_logger().info(f"Lighting switched -> {mode.upper()}")
+
+    def on_reset_episode(self, msg: Bool):
+        if not msg.data:
+            return
+        self.data.qpos[:] = self.init_qpos[:]
+        self.data.qvel[:] = self.init_qvel[:]
+        self.bucket_curl_override = None
+        self.latest_bucket_target = None
+        for bname in ("boulder_1", "boulder_2", "boulder_3"):
+            bid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, bname)
+            if bid != -1:
+                jadr = int(self.model.body_jntadr.item(bid))
+                if jadr != -1:
+                    qadr = int(self.model.jnt_qposadr.item(jadr))
+                    r = random.uniform(3.45, 4.15)
+                    theta = random.uniform(-0.45, 0.45)
+                    self.data.qpos[qadr + 0] = r * math.cos(theta)
+                    self.data.qpos[qadr + 1] = r * math.sin(theta)
+                    self.data.qpos[qadr + 2] = 0.25
+        mujoco.mj_forward(self.model, self.data)
+        for k in self.arm_joints:
+            self.target_pos[k] = float(self.data.qpos[self.qpos_ids[k]])
+        self.autonomy_state = "MANUAL_READY"
+        self.set_safety_beacon(False)
 
     def on_cmd_vel(self, msg: Twist):
-        self.cmd_v_lin = float(msg.linear.x)
-        self.cmd_w_yaw = float(msg.angular.z)
+        self.cmd_v_lin, self.cmd_w_yaw = float(msg.linear.x), float(msg.angular.z)
         self.last_cmd_time = time.monotonic()
 
     def on_manual_arm_vel(self, msg: Float32MultiArray):
@@ -95,39 +144,19 @@ class ExcavatorROS2Bridge(Node):
         self.autonomy_state = "IK_TRACKING"
         self.set_safety_beacon(True)
 
-    def check_hopper_success(self) -> bool:
-        hid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "dump_hopper")
-        if hid == -1:
-            return False
-        hpos = self.data.xpos[hid]
-        for bname in ("boulder_1", "boulder_2", "boulder_3"):
-            bid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, bname)
-            if bid != -1:
-                bpos = self.data.xpos[bid]
-                xy_dist = math.hypot(float(bpos.item(0)) - float(hpos.item(0)), float(bpos.item(1)) - float(hpos.item(1)))
-                if xy_dist < 0.85 and float(bpos.item(2)) > 0.05:
-                    self.get_logger().info(f"SUCCESS: {bname} inside dump_hopper (dist={xy_dist:.2f}m, z={bpos.item(2):.2f}m)")
-                    return True
-        return False
-
     def on_auto_dig_trigger(self, msg: Bool):
         if msg.data:
             self.autonomy_state = "AUTO_DIG_ARMED"
             self.set_safety_beacon(True)
-            self.get_logger().info("Auto-dig triggered -> Beacon GREEN")
         else:
-            self.check_hopper_success()
             self.bucket_curl_override = None
             self.latest_bucket_target = None
             self.autonomy_state = "MANUAL_READY"
             self.set_safety_beacon(False)
-            self.get_logger().info("Manual ready -> Beacon AMBER")
 
     def apply_controls(self):
         if time.monotonic() - self.last_cmd_time > CMD_TIMEOUT_SEC:
-            self.cmd_v_lin = 0.0
-            self.cmd_w_yaw = 0.0
-
+            self.cmd_v_lin, self.cmd_w_yaw = 0.0, 0.0
         yaw = float(self.data.qpos[self.yaw_id])
         self.data.ctrl[self.act_ids["DriveX"]] = self.cmd_v_lin * math.cos(yaw)
         self.data.ctrl[self.act_ids["DriveY"]] = self.cmd_v_lin * math.sin(yaw)
@@ -138,8 +167,7 @@ class ExcavatorROS2Bridge(Node):
         dt_step = self.model.opt.timestep
 
         if any(abs(v) > 1e-5 for v in active_vel):
-            self.latest_bucket_target = None
-            self.bucket_curl_override = None
+            self.latest_bucket_target, self.bucket_curl_override = None, None
         elif self.latest_bucket_target is not None:
             self.ik_step_counter += 1
             if self.ik_step_counter % 5 == 0:
@@ -157,12 +185,24 @@ class ExcavatorROS2Bridge(Node):
             if abs(active_vel[idx]) > 1e-5:
                 lo, hi = self.joint_limits[name]
                 self.target_pos[name] = max(lo, min(hi, self.target_pos[name] + active_vel[idx] * dt_step))
-            err = self.target_pos[name] - curr
-            self.data.ctrl[self.act_ids[name]] = HOLD_KP * err
+            self.data.ctrl[self.act_ids[name]] = HOLD_KP * (self.target_pos[name] - curr)
+
+    def publish_cameras(self):
+        if not self.cam_names:
+            return
+        cname = self.cam_names[self.cam_rr_idx % len(self.cam_names)]
+        self.cam_rr_idx += 1
+        now = self.get_clock().now().to_msg()
+        self.renderer.update_scene(self.data, camera=cname)
+        rgb = self.renderer.render()
+        im = Image()
+        im.header.stamp, im.header.frame_id = now, cname
+        im.height, im.width, im.encoding, im.step = CAM_H, CAM_W, "rgb8", CAM_W * 3
+        im.data = rgb.tobytes()
+        self.cam_pubs[cname].publish(im)
 
     def publish_telemetry(self):
         now = self.get_clock().now().to_msg()
-
         js = JointState()
         js.header.stamp = now
         js.name = self.pub_joint_names
@@ -170,21 +210,26 @@ class ExcavatorROS2Bridge(Node):
         js.velocity = [float(self.data.qvel[idx]) for idx in self.pub_qvel_ids]
         self.joint_pub.publish(js)
 
+        jt = Float32MultiArray()
+        jt.data = [float(self.target_pos[k]) for k in ("Rotation", "Boom", "Arm", "Bucket")] + [self.cmd_v_lin, self.cmd_w_yaw]
+        self.target_pub.publish(jt)
+
         bp = PoseStamped()
-        bp.header.stamp = now
-        bp.header.frame_id = "world"
+        bp.header.stamp, bp.header.frame_id = now, "world"
         pos = self.data.site_xpos[self.bucket_site_id]
-        mat = self.data.site_xmat[self.bucket_site_id].reshape(9)
-        quat = np.zeros(4, dtype=np.float64)
-        mujoco.mju_mat2Quat(quat, mat)
-        bp.pose.position.x = float(pos.item(0))
-        bp.pose.position.y = float(pos.item(1))
-        bp.pose.position.z = float(pos.item(2))
-        bp.pose.orientation.w = float(quat.item(0))
-        bp.pose.orientation.x = float(quat.item(1))
-        bp.pose.orientation.y = float(quat.item(2))
-        bp.pose.orientation.z = float(quat.item(3))
+        bp.pose.position.x, bp.pose.position.y, bp.pose.position.z = float(pos.item(0)), float(pos.item(1)), float(pos.item(2))
         self.bucket_pub.publish(bp)
+
+        pa = PoseArray()
+        pa.header.stamp, pa.header.frame_id = now, "world"
+        for bname in ("boulder_1", "boulder_2", "boulder_3"):
+            bid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, bname)
+            if bid != -1:
+                p = Pose()
+                bpos = self.data.xpos[bid]
+                p.position.x, p.position.y, p.position.z = float(bpos.item(0)), float(bpos.item(1)), float(bpos.item(2))
+                pa.poses.append(p)
+        self.boulder_pub.publish(pa)
 
         st = String()
         st.data = self.autonomy_state
@@ -192,23 +237,38 @@ class ExcavatorROS2Bridge(Node):
 
 
 def main():
+    headless = "--headless" in sys.argv
     rclpy.init()
     node = ExcavatorROS2Bridge()
     dt = node.model.opt.timestep
     try:
-        with mujoco.viewer.launch_passive(node.model, node.data) as viewer:
-            while viewer.is_running() and rclpy.ok():
-                step_start = time.time()
+        if headless:
+            node.get_logger().info("Running in fast --headless mode (no 3D viewer window)")
+            while rclpy.ok():
+                t0 = time.time()
                 rclpy.spin_once(node, timeout_sec=0.0)
                 node.apply_controls()
                 mujoco.mj_step(node.model, node.data)
-                viewer.sync()
-                elapsed = time.time() - step_start
-                if elapsed < dt:
-                    time.sleep(dt - elapsed)
+                el = time.time() - t0
+                if el < dt:
+                    time.sleep(dt - el)
+        else:
+            with mujoco.viewer.launch_passive(node.model, node.data) as viewer:
+                while viewer.is_running() and rclpy.ok():
+                    t0 = time.time()
+                    for _ in range(16):
+                        rclpy.spin_once(node, timeout_sec=0.0)
+                        node.apply_controls()
+                        mujoco.mj_step(node.model, node.data)
+                    viewer.sync()
+                    el = time.time() - t0
+                    target_dt = dt * 16.0
+                    if el < target_dt:
+                        time.sleep(target_dt - el)
     except KeyboardInterrupt:
         pass
     finally:
+        node.renderer.close()
         node.destroy_node()
         rclpy.shutdown()
 

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phase 2 Roadmap — Autonomous Digging & ROS 2 Jazzy</title>
+<style>
+  :root { --bg:#121417; --card:#1b1f24; --border:#2c323b; --text:#e6edf3; --muted:#8b949e; --accent:#f0b429; --green:#3fb950; --blue:#58a6ff; }
+  * { box-sizing:border-box; font-family:system-ui, -apple-system, sans-serif; }
+  body { background:var(--bg); color:var(--text); margin:0; padding:24px; }
+  .container { max-width:1100px; margin:0 auto; }
+  header { border-bottom:2px solid var(--accent); padding-bottom:16px; margin-bottom:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+  .badge { background:var(--accent); color:#111; font-weight:700; padding:3px 10px; border-radius:4px; font-size:0.8rem; }
+  h1 { margin:8px 0 4px; font-size:1.6rem; }
+  .subtitle { color:var(--muted); font-size:0.9rem; }
+  .stats { display:flex; gap:12px; }
+  .stat-box { background:var(--card); border:1px solid var(--border); padding:10px 16px; border-radius:8px; text-align:center; }
+  .stat-val { font-size:1.3rem; font-weight:700; color:var(--accent); }
+  .stat-label { font-size:0.75rem; color:var(--muted); text-transform:uppercase; }
+  .rules { background:#191d22; border-left:4px solid var(--accent); padding:12px 16px; border-radius:6px; margin-bottom:20px; font-size:0.9rem; }
+  .rules h3 { margin:0 0 6px; color:var(--accent); font-size:1rem; }
+  .rules ul { margin:0; padding-left:20px; }
+  .stage { background:var(--card); border:1px solid var(--border); border-radius:8px; margin-bottom:18px; overflow:hidden; }
+  .stage-header { background:#22272e; padding:10px 16px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; }
+  .win-tag { color:var(--green); font-size:0.82rem; font-weight:600; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:9px 14px; text-align:left; border-bottom:1px solid var(--border); font-size:0.9rem; }
+  th { color:var(--muted); font-size:0.78rem; text-transform:uppercase; background:#181b20; }
+  tr.done td.task-cell { text-decoration:line-through; color:var(--muted); }
+  input[type="text"] { width:100%; background:#121417; border:1px solid var(--border); color:var(--text); padding:5px 8px; border-radius:4px; }
+  button { background:#22272e; color:var(--text); border:1px solid var(--border); padding:7px 14px; border-radius:6px; cursor:pointer; margin-bottom:16px; margin-right:8px; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <span class="badge">PHASE 2 · STAGE 02 — AUTONOMOUS DIGGING & ROS 2 JAZZY</span>
+      <h1>Phase 2 Roadmap & Custom Task Checklist</h1>
+      <div class="subtitle">Cartesian Jacobian IK → 6-stage dig & dump FSM → ROS 2 Jazzy topics → synchronized MCAP trajectories · Baseline: v1.0-phase1 (main)</div>
+    </div>
+    <div class="stats">
+      <div class="stat-box"><div class="stat-val" id="core-count">0 / 13</div><div class="stat-label">Core Tasks</div></div>
+      <div class="stat-box"><div class="stat-val" id="custom-count">0 / 8</div><div class="stat-label">Custom / Visual</div></div>
+    </div>
+  </header>
+  <button onclick="exportMd()">Copy Markdown</button>
+  <button onclick="resetAll()">Reset Progress</button>
+  <div class="rules">
+    <h3>5 Rules for Phase 2</h3>
+    <ul>
+      <li><b>Keep the kinematic base decoupled:</b> Never replace DriveX/Y/Yaw with a 6-DOF freejoint on closed-loop linkages.</li>
+      <li><b>Diagnostic first, parameter tweak second:</b> Print d.contact overlaps and top |qacc| DOFs in a 10-step check first.</li>
+      <li><b>One fix, then step back:</b> If an IK or ROS 2 step fails once, revert to v1.0-phase1 before trying another approach.</li>
+      <li><b>Modular files over inline patching:</b> Build excavator_ik.py, auto_dig_fsm.py, and excavator_ros2_node.py standalone.</li>
+      <li><b>Commit every small win:</b> Tag working checkpoints on branch phase2-ros2.</li>
+    </ul>
+  </div>
+  <div id="root"></div>
+</div>
+<script>
+const DATA = [
+  { title: "Stage 01 · ROS 2 Jazzy Bridge & Environment Setup", win: "Win: /joint_states live in ros2 topic echo", tasks: [
+    { id:"s1_1", cat:"core", type:"Core", text:"Create phase2-ros2 Git branch from v1.0-phase1 baseline tag" },
+    { id:"s1_2", cat:"core", type:"Core", text:"Verify ROS 2 Jazzy installation (/opt/ros/jazzy) & MuJoCo Python compatibility" },
+    { id:"s1_3", cat:"core", type:"Core", text:"Build excavator_ros2_node.py publishing /joint_states, /bucket_pose & /autonomy_state" },
+    { id:"s1_4", cat:"core", type:"Core", text:"Subscribe to /cmd_vel, /bucket_target, and /auto_dig_trigger topics" }
+  ]},
+  { title: "Stage 02 · Cartesian Jacobian Inverse Kinematics", win: "Win: Bucket tracks target (X, Y, Z) point", tasks: [
+    { id:"s2_1", cat:"core", type:"Core", text:"Compute bucket-tip site Jacobian via mujoco.mj_jacSite" },
+    { id:"s2_2", cat:"core", type:"Core", text:"Implement Damped Least-Squares (DLS) velocity solver in excavator_ik.py" },
+    { id:"s2_3", cat:"core", type:"Core", text:"Enforce joint position/velocity limits & smooth trapezoidal interpolation" }
+  ]},
+  { title: "Stage 03 · 6-Stage Autonomous Dig & Dump FSM", win: "Win: 1-click scoop & dump into hopper", tasks: [
+    { id:"s3_1", cat:"core", type:"Core", text:"Implement 6-stage FSM (Approach -> Lower -> Scoop -> Lift -> Swing -> Dump)" },
+    { id:"s3_2", cat:"core", type:"Core", text:"Add AUTO DIG CYCLE button on Tk pad & switch safety beacon LED to green" },
+    { id:"s3_3", cat:"core", type:"Core", text:"Add automated success check verifying boulder lands inside dump hopper" }
+  ]},
+  { title: "Stage 04 · MCAP Telemetry & Phase 3 VLA Dataset Prep", win: "Win: 50-100 verified MCAP rollouts saved", tasks: [
+    { id:"s4_1", cat:"core", type:"Core", text:"Mount cab & boom-tip MuJoCo RGB cameras publishing sensor_msgs/Image" },
+    { id:"s4_2", cat:"core", type:"Core", text:"Record synchronized camera + joint episodes via ros2 bag record -s mcap" },
+    { id:"s4_3", cat:"core", type:"Core", text:"Run batch generator for 50-100 randomized boulder spawn episodes" }
+  ]},
+  { title: "Stage 05 · Custom Tweaks, Branding & Visual Polish", win: "Editable Slots", tasks: [
+    { id:"s5_1", cat:"custom", type:"Custom", text:"Change cabin & boom livery color (e.g., matte charcoal / industrial yellow)" },
+    { id:"s5_2", cat:"custom", type:"Custom", text:"Add custom brand logo decal on cab doors, boom & counterweight" },
+    { id:"s5_3", cat:"custom", type:"Optional", text:"Upgrade quarry/site ground texture, skybox lighting & perimeter props" },
+    { id:"s5_4", cat:"custom", type:"Custom", edit:true, ph:"Blank Slot 1 - Type custom tweak..." },
+    { id:"s5_5", cat:"custom", type:"Custom", edit:true, ph:"Blank Slot 2 - Type custom tweak..." },
+    { id:"s5_6", cat:"custom", type:"Custom", edit:true, ph:"Blank Slot 3 - Type custom tweak..." },
+    { id:"s5_7", cat:"custom", type:"Custom", edit:true, ph:"Blank Slot 4 - Type custom tweak..." },
+    { id:"s5_8", cat:"custom", type:"Custom", edit:true, ph:"Blank Slot 5 - Type custom tweak..." }
+  ]}
+];
+let st = JSON.parse(localStorage.getItem("exc_p2") || "{}");
+function save() { localStorage.setItem("exc_p2", JSON.stringify(st)); counts(); }
+function counts() {
+  let cd=0, ct=0, ud=0, ut=0;
+  DATA.forEach(s => s.tasks.forEach(t => {
+    if(t.cat==="core"){ ct++; if(st[t.id]?.d) cd++; } else { ut++; if(st[t.id]?.d) ud++; }
+  }));
+  document.getElementById("core-count").textContent = cd + " / " + ct;
+  document.getElementById("custom-count").textContent = ud + " / " + ut;
+}
+function render() {
+  const r = document.getElementById("root"); r.innerHTML = "";
+  DATA.forEach(s => {
+    const div = document.createElement("div"); div.className = "stage";
+    div.innerHTML = "<div class='stage-header'><b>" + s.title + "</b><span class='win-tag'>" + s.win + "</span></div>";
+    const tbl = document.createElement("table");
+    tbl.innerHTML = "<thead><tr><th style='width:50px'>Done</th><th>Task</th><th style='width:90px'>Type</th><th style='width:240px'>Notes / Date</th></tr></thead>";
+    const tb = document.createElement("tbody");
+    s.tasks.forEach(t => {
+      const cur = st[t.id] || {};
+      const tr = document.createElement("tr"); if(cur.d) tr.className = "done";
+      const td1 = document.createElement("td");
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!cur.d;
+      cb.onchange = () => { st[t.id] = {...st[t.id], d: cb.checked}; tr.className = cb.checked ? "done" : ""; save(); };
+      td1.appendChild(cb);
+      const td2 = document.createElement("td"); td2.className = "task-cell";
+      if(t.edit) {
+        const inp = document.createElement("input"); inp.type = "text"; inp.placeholder = t.ph; inp.value = cur.txt || "";
+        inp.oninput = () => { st[t.id] = {...st[t.id], txt: inp.value}; save(); };
+        td2.appendChild(inp);
+      } else { td2.textContent = t.text; }
+      const td3 = document.createElement("td"); td3.textContent = t.type;
+      const td4 = document.createElement("td");
+      const ni = document.createElement("input"); ni.type = "text"; ni.placeholder = "Notes / Date..."; ni.value = cur.n || "";
+      ni.oninput = () => { st[t.id] = {...st[t.id], n: ni.value}; save(); };
+      td4.appendChild(ni);
+      tr.append(td1, td2, td3, td4); tb.appendChild(tr);
+    });
+    tbl.appendChild(tb); div.appendChild(tbl); r.appendChild(div);
+  });
+  counts();
+}
+function resetAll() { if(confirm("Reset all?")) { st={}; save(); render(); } }
+function exportMd() {
+  let out = "# Phase 2 Roadmap\n\n";
+  DATA.forEach(s => {
+    out += "## " + s.title + "\n";
+    s.tasks.forEach(t => {
+      const c = st[t.id] || {};
+      out += "- [" + (c.d ? "x" : " ") + "] " + (t.edit ? (c.txt || t.ph) : t.text) + (c.n ? " (" + c.n + ")" : "") + "\n";
+    });
+  });
+
+navigator.clipboard.writeText(out); alert("Copied Markdown!");
+}
+render();
+
+

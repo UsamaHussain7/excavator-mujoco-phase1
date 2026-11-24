@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="excavator">
+  <compiler meshdir="mesh" texturedir="texture" />
+  <default>
+    <velocity ctrllimited="true" ctrlrange="-5.0 5.0" />
+    <mesh scale="1 1 1" />
+    <material emission="0" rgba="1 1 1 1" />
+    <equality solref="0.0002 1" />
+  </default>
+  <visual>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.65 0.65 0.65" specular="0.2 0.2 0.2" />
+  </visual>
+  <asset>
+    <texture name="floor" type="2d" file="floor_texture.png" />
+    <material name="floor" emission="0" texrepeat="10 10" texture="floor" />
+    <mesh file="caterpillar.obj" />
+    <texture name="caterpillar" type="2d" file="caterpillar_texture.png" />
+    <material name="caterpillar" emission="0" texture="caterpillar" />
+    <mesh file="chassis.obj" />
+    <texture name="chassis" type="2d" file="chassis_texture.png" />
+    <material name="chassis" emission="0" texture="chassis" />
+    <mesh file="chassis_boom_tube.obj" />
+    <texture name="chassis cylinder" type="2d" file="chassis_boom_tube_texture.png" />
+    <material name="chassis cylinder" texture="chassis cylinder" />
+    <mesh file="chassis_boom_rod.obj" />
+    <texture name="chassis rod" type="2d" file="chassis_boom_rod_texture.png" />
+    <material name="chassis rod" emission="0" texture="chassis rod" />
+    <mesh file="boom.obj" />
+    <texture name="boom" type="2d" file="boom_texture.png" />
+    <material name="boom" texture="boom" rgba="0.98 0.65 0.15 1" />
+    <mesh file="boom_arm_tube.obj" />
+    <texture name="boom cylinder" type="2d" file="boom_arm_tube_texture.png" />
+    <material name="boom cylinder" texture="boom cylinder" />
+    <mesh file="boom_arm_rod.obj" />
+    <texture name="boom rod" type="2d" file="boom_arm_rod_texture.png" />
+    <material name="boom rod" emission="0" texture="boom rod" />
+    <mesh file="arm.obj" refquat="0.966 0 -0.259 0" />
+    <texture name="arm" type="2d" file="arm_texture.png" />
+    <material name="arm" texture="arm" rgba="0.98 0.65 0.15 1" />
+    <mesh file="arm_h_link_tube.obj" />
+    <texture name="arm cylinder" type="2d" file="arm_h_link_tube_texture.png" />
+    <material name="arm cylinder" texture="arm cylinder" />
+    <mesh file="arm_h_link_rod.obj" />
+    <texture name="arm rod" type="2d" file="arm_h_link_rod_texture.png" />
+    <material name="arm rod" emission="0" texture="arm rod" />
+    <mesh file="h_link.obj" />
+    <texture name="H link" type="2d" file="h_link_texture.png" />
+    <material name="H link" texture="H link" />
+    <mesh file="bucket.obj" />
+    <texture name="bucket" type="2d" file="bucket_texture.png" />
+    <material name="bucket" texture="bucket" rgba="0.3 0.3 0.3 1" />
+    <mesh file="side_link.obj" />
+    <texture name="side link" type="2d" file="side_link_texture.png" />
+    <material name="side link" texture="side link" />
+  </asset>
+  <worldbody>
+    <light pos="0 0 10" dir="0 0 -1" diffuse="0.8 0.8 0.8" specular="0.3 0.3 0.3" />
+    <geom name="floor" type="plane" size="50 50 0.1" material="floor" friction="1.0 0.005 0.0001" />
+    <body name="caterpillar" pos="0 0 0.040" euler="0 0 0">
+      <joint name="drive_x" type="slide" axis="1 0 0" damping="500" />
+      <joint name="drive_y" type="slide" axis="0 1 0" damping="500" />
+      <joint name="drive_yaw" type="hinge" axis="0 0 1" damping="500" />
+      <geom name="caterpillar" type="mesh" mesh="caterpillar" material="caterpillar" pos="0 0 0" euler="0 0 0" />
+      <inertial pos="-0.070 0 0.386" mass="12200" fullinertia="4896 6689 10884 -29 -46 -12" />
+      <body name="chassis" pos="0 0 0.767" euler="0 0 0">
+        <joint name="chassis" type="hinge" axis="0 0 1" pos="0 0 0" />
+        <geom name="chassis" type="mesh" mesh="chassis" material="chassis" pos="0 0 0" euler="0 0 0" />
+        <inertial pos="-0.486 -0.150 0.480" mass="20592" fullinertia="6958 13393 17170 -2311 -980 -677" />
+        <body name="chassis piston cylinder" pos="0.800 0 0.152" euler="0 -72.3 0">
+          <joint name="chassis piston cylinder" type="hinge" axis="0 1 0" pos="0 0 0" />
+          <geom name="chassis piston cylinder" type="mesh" mesh="chassis_boom_tube" material="chassis cylinder" pos="0 0 0" euler="0 0 0" />
+          <inertial pos="0.397 0 0" mass="116" diaginertia="2.8 8.5 11" />
+          <body name="chassis piston rod" pos="0.340 0 0" euler="0 0 0">
+            <joint name="chassis piston rod" type="slide" axis="1 0 0" limited="true" ref="0.340" range="-0.45 0.90" pos="0 0 0" />
+            <geom name="chassis piston rod" type="mesh" mesh="chassis_boom_rod" material="chassis rod" pos="0 0 0" euler="0 0 0" />
+            <inertial pos="0.787 0 0" mass="29" diaginertia="0.7 5.1 5.8" />
+          </body>
+        </body>
+        <body name="boom" pos="0.326 0 0.389" euler="0 -30.0 0">
+          <joint name="boom" type="hinge" axis="0 1 0" pos="0 0 0" />
+          <geom name="boom" type="mesh" mesh="boom" material="boom" pos="0 0 0" euler="0 0 0" />
+          <inertial pos="1.729 0 0.463" mass="1600" fullinertia="87 1768 1690 -0.2 -14 0.02" />
+          <body name="boom piston cylinder" pos="2.165 0 0.944" euler="0 14.4 0">
+            <joint name="boom piston cylinder" type="hinge" axis="0 1 0" pos="0 0 0" />
+            <geom name="boom piston cylinder" type="mesh" mesh="boom_arm_tube" material="boom cylinder" pos="0 0 0" euler="0 0 0" />
+            <inertial pos="0.581 0 0" mass="63" diaginertia="0.07 9.6 9.6" />
+            <body name="boom piston rod" pos="0.434 0 0" euler="0 0 0">
+              <joint name="boom piston rod" type="slide" axis="1 0 0" limited="true" ref="0.434" range="-0.75 1.21" pos="0 0 0" />
+              <geom name="boom piston rod" type="mesh" mesh="boom_arm_rod" material="boom rod" pos="0 0 0" euler="0 0 0" />
+              <inertial pos="0.700 0 0" mass="30" diaginertia="0.03 4.2 4.2" />
+            </body>
+          </body>
+          <body name="arm" pos="3.845 0 0" euler="0 30.0 0">
+            <joint name="arm" type="hinge" axis="0 1 0" pos="0 0 0" />
+            <geom name="arm" type="mesh" mesh="arm" material="arm" pos="0 0 0" euler="0 0 0" />
+            <inertial pos="0.476 0 0.119" mass="880" fullinertia="15 302 290 -0.2 23 0.02" />
+            <body name="arm piston cylinder" pos="0.397 0 0.207" euler="0 25.8 0">
+              <joint name="arm piston cylinder" type="hinge" axis="0 1 0" pos="0 0 0" />
+              <geom name="arm piston cylinder" type="mesh" mesh="arm_h_link_tube" material="arm cylinder" pos="0 0 0" euler="0 0 0" />
+              <inertial pos="0.332 0 0" mass="25" diaginertia="0.02 1.9 1.9" />
+              <body name="arm piston rod" pos="0.594 0 0" euler="0 0 0">
+                <joint name="arm piston rod" type="slide" axis="1 0 0" limited="true" ref="0.594" range="-0.45 1.15" pos="0 0 0" />
+                <geom name="arm piston rod" type="mesh" mesh="arm_h_link_rod" material="arm rod" pos="0 0 0" euler="0 0 0" />
+                <inertial pos="0.538 0 0" mass="16" diaginertia="0.02 1.3 1.3" />
+                <body name="H link" pos="0.866 0 0" euler="0 116.7 0">
+                  <joint name="H link" type="hinge" axis="0 1 0" pos="0 0 0" />
+                  <geom name="H link" type="mesh" mesh="h_link" material="H link" pos="0 0 0" euler="0 0 0" />
+                  <inertial pos="0.227 0 0" mass="17" diaginertia="0.09 0.5 0.5" />
+                </body>
+              </body>
+            </body>
+            <body name="bucket" pos="1.729 0 -0.998" euler="0 -40.0 0">
+              <joint name="bucket" type="hinge" axis="0 1 0" pos="0 0 0" />
+              <geom name="bucket" type="mesh" mesh="bucket" contype="0" conaffinity="0" material="bucket" pos="0 0 0" euler="0 0 0" />
+              <inertial pos="0.231 0 -0.468" mass="450" fullinertia="77 65 55 -0.2 -11 0.02" />
+              <body name="side link" pos="0.379 0 0" euler="0 -93.3 0">
+                <joint name="side link" type="hinge" axis="0 1 0" pos="0 0 0" />
+                <geom name="side link" type="mesh" mesh="side_link" material="side link" pos="0 0 0" euler="0 0 0" />
+                <inertial pos="0.112 0 0" mass="18" diaginertia="0.06 0.5 0.5" />
+              </body>
+              <geom name="bucket_col_bottom" type="box" pos="0.2643908279208662 -0.0037759079561870187 -1.0439359582058778" size="0.4231560177289073 0.32529198008024873 0.03" contype="2" conaffinity="2" friction="1.2 0.02 0.001" rgba="0 1 0 0.0" />
+              <geom name="bucket_col_back" type="box" pos="-0.10898212889875791 -0.0037759079561870187 -0.4696317482204105" size="0.03 0.32529198008024873 0.6125911573178318" contype="2" conaffinity="2" friction="1.2 0.02 0.001" rgba="0 1 0 0.0" />
+              <geom name="bucket_col_top" type="box" pos="0.16482470610229977 -0.0037759079561870187 0.10467246176505679" size="0.27380683500105774 0.32529198008024873 0.03" contype="2" conaffinity="2" friction="1.2 0.02 0.001" rgba="0 1 0 0.0" />
+              <geom name="bucket_col_left" type="box" pos="0.2643908279208662 0.3142873614556117 -0.4696317482204105" size="0.4231560177289073 0.03 0.6125911573178318" contype="2" conaffinity="2" friction="1.2 0.02 0.001" rgba="0 1 0 0.0" />
+              <geom name="bucket_col_right" type="box" pos="0.2643908279208662 -0.3218391773679858 -0.4696317482204105" size="0.4231560177289073 0.03 0.6125911573178318" contype="2" conaffinity="2" friction="1.2 0.02 0.001" rgba="0 1 0 0.0" />
+              <site name="bucket_tip" pos="0.0 0.0 -0.25" size="0.03" rgba="1 0.2 0.2 0.8" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="dump_hopper" pos="0.5 3.8 0.0">
+      <geom name="hopper_floor" type="box" pos="0 0 0.05" size="1.2 0.9 0.05" contype="3" conaffinity="3" rgba="0.25 0.28 0.32 1" />
+      <geom name="hopper_wall_n" type="box" pos="0 0.95 0.45" euler="-0.25 0 0" size="1.25 0.05 0.45" contype="3" conaffinity="3" rgba="0.85 0.55 0.1 1" />
+      <geom name="hopper_wall_s" type="box" pos="0 -0.95 0.45" euler="0.25 0 0" size="1.25 0.05 0.45" contype="3" conaffinity="3" rgba="0.85 0.55 0.1 1" />
+      <geom name="hopper_wall_e" type="box" pos="1.25 0 0.45" euler="0 0.25 0" size="0.05 0.95 0.45" contype="3" conaffinity="3" rgba="0.85 0.55 0.1 1" />
+      <geom name="hopper_wall_w" type="box" pos="-1.25 0 0.45" euler="0 -0.25 0" size="0.05 0.95 0.45" contype="3" conaffinity="3" rgba="0.85 0.55 0.1 1" />
+    </body>
+    <body name="boulder_1" pos="3.6 0.0 0.25">
+      <freejoint />
+      <geom name="boulder_1_geom" type="ellipsoid" size="0.24 0.20 0.16" mass="80" contype="3" conaffinity="3" rgba="0.45 0.42 0.38 1" friction="0.9 0.02 0.001" solref="0.02 1.0" solimp="0.9 0.95 0.001" />
+    </body>
+    <body name="boulder_2" pos="3.9 -0.5 0.25">
+      <freejoint />
+      <geom name="boulder_2_geom" type="box" size="0.22 0.18 0.15" euler="0.2 0.4 0.1" mass="150" contype="3" conaffinity="3" rgba="0.38 0.36 0.33 1" friction="0.95 0.02 0.001" solref="0.02 1.0" solimp="0.9 0.95 0.001" />
+    </body>
+    <body name="boulder_3" pos="4.1 0.55 0.28">
+      <freejoint />
+      <geom name="boulder_3_geom" type="ellipsoid" size="0.28 0.24 0.19" mass="250" contype="3" conaffinity="3" rgba="0.50 0.46 0.40 1" friction="0.95 0.02 0.001" solref="0.02 1.0" solimp="0.9 0.95 0.001" />
+    </body>
+  </worldbody>
+  <equality>
+    <connect body1="chassis piston rod" body2="boom" anchor="1.336 0 0" />
+    <connect body1="boom piston rod" body2="arm" anchor="1.147 0 0" />
+    <connect body1="H link" body2="arm" anchor="0.454 0 0" />
+    <connect body1="side link" body2="H link" anchor="0.449 0 0" />
+  </equality>
+  <contact>
+    <exclude body1="chassis piston rod" body2="boom" />
+    <exclude body1="chassis piston cylinder" body2="boom" />
+  </contact>
+  <actuator>
+    <velocity name="DriveX" joint="drive_x" kv="50000" ctrlrange="-12 12" />
+    <velocity name="DriveY" joint="drive_y" kv="50000" ctrlrange="-12 12" />
+    <velocity name="DriveYaw" joint="drive_yaw" kv="30000" ctrlrange="-5 5" />
+    <velocity name="Rotation" joint="chassis" kv="700000" />
+    <velocity name="Boom" joint="chassis piston rod" kv="700000" />
+    <velocity name="Arm" joint="boom piston rod" kv="100000" />
+    <velocity name="Bucket" joint="arm piston rod" kv="100000" />
+  </actuator>
+</mujoco>
