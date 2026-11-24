@@ -2,7 +2,8 @@
 import os, re, json, glob
 from pathlib import Path
 import numpy as np
-import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
 import cv2
 import rosbag2_py
 from rclpy.serialization import deserialize_message
@@ -80,8 +81,7 @@ def export_episode(ep_dir: Path, ep_idx: int, out_root: Path):
 
     data_dir = out_root / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
-    df = pd.DataFrame(rows)
-    df.to_parquet(data_dir / f"episode_{ep_idx:06d}.parquet", index=False)
+    pq.write_table(pa.Table.from_pylist(rows), data_dir / f"episode_{ep_idx:06d}.parquet")
 
     return {
         "episode_index": ep_idx,
