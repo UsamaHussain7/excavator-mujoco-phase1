@@ -1,56 +1,107 @@
 #!/usr/bin/env python3
+import struct, threading, time
+import usb.core
+import usb.util
 import rclpy
 from rclpy.node import Node
-from sensor_msgs.msg import Joy
 from geometry_msgs.msg import Twist
 from std_msgs.msg import Float32MultiArray, Bool
 
-DEADZONE = 0.12
+VID, PID = 0x3537, 0x1093
+DEADZONE = 0.14
 
 def dz(val: float) -> float:
     return 0.0 if abs(val) < DEADZONE else val
 
-class ISOExcavatorJoyTeleop(Node):
+class DirectUSBXboxExcavatorTeleop(Node):
     def __init__(self):
         super().__init__("iso_excavator_joy_teleop")
         self.cmd_pub = self.create_publisher(Twist, "/cmd_vel", 10)
         self.arm_pub = self.create_publisher(Float32MultiArray, "/manual_arm_vel", 10)
         self.reset_pub = self.create_publisher(Bool, "/reset_episode", 10)
-        self.prev_buttons = []
-        self.create_subscription(Joy, "/joy", self.on_joy, 10)
-        self.get_logger().info("ISO Excavator Joy Teleop ready (L-Stick: Swing/Arm | R-Stick: Bucket/Boom | D-Pad: Tracks)")
 
-    def on_joy(self, msg: Joy):
-        ax = list(msg.axes) + [0.0] * 8
-        btn = list(msg.buttons) + [0] * 12
+        self.lx = self.ly = self.rx = self.ry = 0.0
+        self.dpad_y = self.dpad_x = 0.0
+        self.prev_y = 0
+        self.was_moving = False
 
-        # ISO Excavator Pattern: [Rotation, Boom, Arm, Bucket]
-        swing_vel = dz(ax[0]) * 1.35
-        arm_vel = dz(ax[1]) * 0.80
-        bucket_vel = dz(ax[3]) * 0.95
-        boom_vel = dz(ax[4]) * 0.65
+        dev = usb.core.find(idVendor=VID, idProduct=PID)
+        if dev is None:
+            self.get_logger().error("USB Xbox controller 3537:1093 not found!")
+            return
 
-        # D-Pad (axes 6 & 7) for Track Drive
-        track_lin = dz(ax[7]) * 2.2
-        track_yaw = dz(ax[6]) * 1.8
+        for cfg in dev:
+            for intf in cfg:
+                if dev.is_kernel_driver_active(intf.bInterfaceNumber):
+                    try:
+                        dev.detach_kernel_driver(intf.bInterfaceNumber)
+                    except Exception:
+                        pass
 
-        tw = Twist()
-        tw.linear.x = float(track_lin)
-        tw.angular.z = float(track_yaw)
-        self.cmd_pub.publish(tw)
+        dev.set_configuration()
+        cfg = dev.get_active_configuration()
+        ep_in = None
+        for intf in cfg:
+            for ep in intf:
+                if usb.util.endpoint_direction(ep.bEndpointAddress) == usb.util.ENDPOINT_IN:
+                    ep_in = ep
+                    break
+            if ep_in is not None:
+                break
 
-        arm_msg = Float32MultiArray()
-        arm_msg.data = [float(swing_vel), float(boom_vel), float(arm_vel), float(bucket_vel)]
-        self.arm_pub.publish(arm_msg)
+        self.get_logger().info(f"Connected Xbox 360 Controller on EP 0x{ep_in.bEndpointAddress:02x} (UDPv4 ROS2 active)!")
+        threading.Thread(target=self._usb_loop, args=(dev, ep_in), daemon=True).start()
+        self.create_timer(0.033, self.publish_cmd)
 
-        # Button 3 (Y/Triangle) resets boulders on rising edge
-        if len(self.prev_buttons) > 3 and btn[3] == 1 and self.prev_buttons[3] == 0:
-            self.reset_pub.publish(Bool(data=True))
-        self.prev_buttons = btn
+    def _usb_loop(self, dev, ep_in):
+        while rclpy.ok():
+            try:
+                data = dev.read(ep_in.bEndpointAddress, ep_in.wMaxPacketSize, timeout=100)
+                if len(data) >= 14 and data.__getitem__(0) == 0x00 and data.__getitem__(1) == 0x14:
+                    btn_lo, btn_hi, _, _, lx, ly, rx, ry = struct.unpack("<BBBBhhhh", bytes(data[2:14]))
+                    self.lx = dz(lx / 32768.0)
+                    self.ly = dz(ly / 32768.0)
+                    self.rx = dz(rx / 32768.0)
+                    self.ry = dz(ry / 32768.0)
+
+                    self.dpad_y = (1.0 if (btn_lo & 0x01) else 0.0) - (1.0 if (btn_lo & 0x02) else 0.0)
+                    self.dpad_x = (1.0 if (btn_lo & 0x04) else 0.0) - (1.0 if (btn_lo & 0x08) else 0.0)
+
+                    y_btn = 1 if (btn_hi & 0x80) else 0
+                    if y_btn == 1 and self.prev_y == 0:
+                        self.reset_pub.publish(Bool(data=True))
+                    self.prev_y = y_btn
+            except usb.core.USBTimeoutError:
+                continue
+            except Exception:
+                time.sleep(0.02)
+
+    def publish_cmd(self):
+        # BHL (SAE) Pattern: Left Stick = Swing + Boom | Right Stick = Bucket + Arm
+        swing_vel  = -self.lx * 0.95
+        boom_vel   = self.ly * 0.65
+        bucket_vel = self.rx * 0.72
+        arm_vel    = -self.ry * 0.58
+
+        track_lin = self.dpad_y * 2.2
+        track_yaw = self.dpad_x * 1.8
+
+        moving = any(abs(v) > 1e-4 for v in (swing_vel, boom_vel, arm_vel, bucket_vel, track_lin, track_yaw))
+        if moving or self.was_moving:
+            tw = Twist()
+            tw.linear.x = float(track_lin)
+            tw.angular.z = float(track_yaw)
+            self.cmd_pub.publish(tw)
+
+            arm_msg = Float32MultiArray()
+            arm_msg.data = [float(swing_vel), float(boom_vel), float(arm_vel), float(bucket_vel)]
+            self.arm_pub.publish(arm_msg)
+
+        self.was_moving = moving
 
 def main():
     rclpy.init()
-    node = ISOExcavatorJoyTeleop()
+    node = DirectUSBXboxExcavatorTeleop()
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

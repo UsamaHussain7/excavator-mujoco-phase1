@@ -12,7 +12,7 @@ from excavator_ik import ExcavatorJacobianIK
 
 HOLD_KP = 28.0
 CMD_TIMEOUT_SEC = 0.5
-CAM_W, CAM_H = 640, 480
+CAM_W, CAM_H = 424, 240
 
 
 class ExcavatorROS2Bridge(Node):
@@ -84,7 +84,7 @@ class ExcavatorROS2Bridge(Node):
 
         self.create_timer(0.02, self.publish_telemetry)
         self.cam_rr_idx = 0
-        self.create_timer(0.025, self.publish_cameras)
+        self.create_timer(0.05, self.publish_cameras)
         self.get_logger().info(f"Single-process 640x480 bridge active | cams={self.cam_names}")
 
     def set_safety_beacon(self, is_autonomous: bool):
@@ -109,7 +109,7 @@ class ExcavatorROS2Bridge(Node):
         self.data.qvel[:] = self.init_qvel[:]
         self.bucket_curl_override = None
         self.latest_bucket_target = None
-        for bname in ("boulder_1", "boulder_2", "boulder_3"):
+        for bname in tuple(f"boulder_{i}" for i in range(1, 19)):
             bid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, bname)
             if bid != -1:
                 jadr = int(self.model.body_jntadr.item(bid))
@@ -160,7 +160,16 @@ class ExcavatorROS2Bridge(Node):
         yaw = float(self.data.qpos[self.yaw_id])
         self.data.ctrl[self.act_ids["DriveX"]] = self.cmd_v_lin * math.cos(yaw)
         self.data.ctrl[self.act_ids["DriveY"]] = self.cmd_v_lin * math.sin(yaw)
-        self.data.ctrl[self.act_ids["DriveYaw"]] = self.cmd_w_yaw
+        if not hasattr(self, "hold_yaw"):
+            self.hold_yaw = yaw
+            self.yaw_dof_id = int(self.model.joint("drive_yaw").dofadr.item())
+        if abs(self.cmd_w_yaw) > 1e-4:
+            self.hold_yaw = yaw
+            self.data.ctrl[self.act_ids["DriveYaw"]] = self.cmd_w_yaw
+        else:
+            self.data.qpos[self.yaw_id] = self.hold_yaw
+            self.data.qvel[self.yaw_dof_id] = 0.0
+            self.data.ctrl[self.act_ids["DriveYaw"]] = 0.0
 
         arm_keys = ["Rotation", "Boom", "Arm", "Bucket"]
         active_vel = self.manual_arm_vel if (time.monotonic() - self.last_arm_cmd_time <= 0.25) else [0.0, 0.0, 0.0, 0.0]
@@ -183,9 +192,10 @@ class ExcavatorROS2Bridge(Node):
         for idx, name in enumerate(arm_keys):
             curr = float(self.data.qpos[self.qpos_ids[name]])
             if abs(active_vel[idx]) > 1e-5:
-                lo, hi = self.joint_limits[name]
-                self.target_pos[name] = max(lo, min(hi, self.target_pos[name] + active_vel[idx] * dt_step))
-            self.data.ctrl[self.act_ids[name]] = HOLD_KP * (self.target_pos[name] - curr)
+                self.target_pos[name] = curr
+                self.data.ctrl[self.act_ids[name]] = active_vel[idx]
+            else:
+                self.data.ctrl[self.act_ids[name]] = 10.0 * (self.target_pos[name] - curr)
 
     def publish_cameras(self):
         if not self.cam_names:
@@ -222,7 +232,7 @@ class ExcavatorROS2Bridge(Node):
 
         pa = PoseArray()
         pa.header.stamp, pa.header.frame_id = now, "world"
-        for bname in ("boulder_1", "boulder_2", "boulder_3"):
+        for bname in tuple(f"boulder_{i}" for i in range(1, 19)):
             bid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, bname)
             if bid != -1:
                 p = Pose()

@@ -5,3 +5,6 @@ __pycache__/
 venv/
 *.mcap
 .DS_Store
+
+*.mjb
+MUJOCO_LOG.TXT
