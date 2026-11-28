@@ -68,7 +68,7 @@ class DirectUSBXboxExcavatorTeleop(Node):
                     self.dpad_x = (1.0 if (btn_lo & 0x04) else 0.0) - (1.0 if (btn_lo & 0x08) else 0.0)
 
                     y_btn = 1 if (btn_hi & 0x80) else 0
-                    if y_btn == 1 and self.prev_y == 0:
+                    if False and y_btn == 1 and self.prev_y == 0:
                         self.reset_pub.publish(Bool(data=True))
                     self.prev_y = y_btn
             except usb.core.USBTimeoutError:

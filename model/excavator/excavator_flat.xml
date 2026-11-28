@@ -2,7 +2,7 @@
 <mujoco model="excavator">
   <compiler meshdir="mesh" texturedir="texture" />
   <default>
-    <velocity ctrllimited="true" ctrlrange="-5.0 5.0" />
+    <velocity ctrllimited="true" ctrlrange="-0.45 0.45" />
     <mesh scale="1 1 1" />
     <material emission="0" rgba="1 1 1 1" />
     <equality solref="0.0002 1" />
@@ -57,9 +57,9 @@
     <texture name="quarry_sky" type="skybox" builtin="gradient" rgb1="0.55 0.72 0.90" rgb2="0.88 0.85 0.78" width="128" height="128" />
     <material name="barrier_mat" rgba="0.85 0.35 0.10 1" specular="0.1" />
       <texture name="skybox_tex" type="skybox" builtin="gradient" rgb1="0.45 0.68 0.92" rgb2="0.88 0.92 0.96" width="512" height="512" />
-    <material name="concrete_mat" rgba="0.62 0.63 0.65 1" specular="0.1" />
+    <material name="concrete_mat" rgba="0.34 0.27 0.20 1" specular="0.05" />
     <material name="steel_hopper" rgba="0.85 0.52 0.08 1" specular="0.4" shininess="0.5" />
-    <material name="cone_orange" rgba="0.95 0.35 0.05 1" specular="0.3" />
+    <material name="cone_orange" rgba="0.78 0.32 0.10 1" specular="0.15" />
     <material name="dirt_mound" rgba="0.42 0.33 0.24 1" specular="0.05" />
   </asset>
   <worldbody>
@@ -127,114 +127,111 @@
                 <geom name="side link" type="mesh" mesh="side_link" material="side link" pos="0 0 0" euler="0 0 0" />
                 <inertial pos="0.112 0 0" mass="18" diaginertia="0.06 0.5 0.5" />
               </body>
-              <geom name="bucket_col_bottom" type="box" pos="0.2643908279208662 -0.0037759079561870187 -0.995" euler="0 -14 0" size="0.4231560177289073 0.32529198008024873 0.03" contype="2" conaffinity="2" friction="3.0 0.40 0.20" solref="0.06 1.8" solimp="0.92 0.96 0.001" rgba="0 1 0 0.0" />
-              <geom name="bucket_col_back" type="box" pos="-0.10898212889875791 -0.0037759079561870187 -0.4696317482204105" size="0.03 0.32529198008024873 0.6125911573178318" contype="2" conaffinity="2" friction="3.0 0.40 0.20" solref="0.06 1.8" solimp="0.92 0.96 0.001" rgba="0 1 0 0.0" />
-              <geom name="bucket_col_top" type="box" pos="0.16482470610229977 -0.0037759079561870187 0.10467246176505679" size="0.27380683500105774 0.32529198008024873 0.03" contype="2" conaffinity="2" friction="3.0 0.40 0.20" solref="0.06 1.8" solimp="0.92 0.96 0.001" rgba="0 1 0 0.0" />
-              <geom name="bucket_col_left" type="box" pos="0.2643908279208662 0.3142873614556117 -0.4696317482204105" size="0.4231560177289073 0.03 0.6125911573178318" contype="2" conaffinity="2" friction="3.0 0.40 0.20" solref="0.06 1.8" solimp="0.92 0.96 0.001" rgba="0 1 0 0.0" />
-              <geom name="bucket_col_right" type="box" pos="0.2643908279208662 -0.3218391773679858 -0.4696317482204105" size="0.4231560177289073 0.03 0.6125911573178318" contype="2" conaffinity="2" friction="3.0 0.40 0.20" solref="0.06 1.8" solimp="0.92 0.96 0.001" rgba="0 1 0 0.0" />
+              <geom name="bucket_col_bottom" type="box" pos="0.14 0.0 -0.87" euler="0 -24 0" size="0.44 0.335 0.02" contype="2" conaffinity="2" condim="6" friction="3.5 0.50 0.25" solref="0.04 1.0" margin="0" solimp="0.92 0.96 0.001" rgba="0 1 0 0.0" />
+              <geom name="bucket_col_back" type="box" pos="0.61 0.0 -0.44" euler="0 -14 0" size="0.02 0.335 0.26" contype="2" conaffinity="2" condim="6" friction="3.5 0.50 0.25" solref="0.04 1.0" margin="0" solimp="0.92 0.96 0.001" rgba="0 1 0 0.0" />
+              <geom name="bucket_col_roof" type="box" pos="0.34 0.0 -0.13" euler="0 28 0" size="0.24 0.335 0.02" contype="2" conaffinity="2" condim="6" friction="3.5 0.50 0.25" solref="0.04 1.0" margin="0" solimp="0.92 0.96 0.001" rgba="0 1 0 0.0" />
+              <geom name="bucket_col_left" type="box" pos="0.18 0.335 -0.52" euler="0 -20 0" size="0.40 0.015 0.30" contype="2" conaffinity="2" condim="6" friction="3.5 0.50 0.25" solref="0.04 1.0" margin="0" solimp="0.92 0.96 0.001" rgba="0 1 0 0.0" />
+              <geom name="bucket_col_right" type="box" pos="0.18 -0.335 -0.52" euler="0 -20 0" size="0.40 0.015 0.30" contype="2" conaffinity="2" condim="6" friction="3.5 0.50 0.25" solref="0.04 1.0" margin="0" solimp="0.92 0.96 0.001" rgba="0 1 0 0.0" />
               <site name="bucket_tip" pos="0.0 0.0 -0.25" size="0.03" rgba="1 0.2 0.2 0.8" />
             </body>
           </body>
           <camera name="boom_cam" pos="1.60 0.0 -0.25" xyaxes="0 -1 0 0.55 0 0.83" fovy="60" />
         </body>
+                <body name="roof_lidar" pos="0.45 0.0 2.08">
+          <geom name="lidar_base" type="cylinder" size="0.075 0.045" rgba="0.15 0.18 0.22 1" contype="0" conaffinity="0" />
+          <geom name="lidar_ring" type="cylinder" pos="0 0 0.015" size="0.078 0.015" rgba="0.10 0.65 0.95 1" contype="0" conaffinity="0" />
+          <site name="lidar_site" pos="0 0 0.02" size="0.02" rgba="0.1 0.8 1.0 0.9" />
+        </body>
         <camera name="cab_cam" pos="0.95 -0.75 1.35" xyaxes="0 -1 0 0.42 0 0.91" fovy="68" />
       </body>
     </body>
-    <light name="sun_light" pos="6 -6 12" dir="-0.4 0.4 -0.8" diffuse="0.9 0.86 0.80" specular="0.3 0.3 0.3" castshadow="true" />
+    <light name="sun_light" pos="6 -6 12" dir="-0.4 0.4 -0.8" diffuse="0.9 0.86 0.80" specular="0.3 0.3 0.3" castshadow="false" />
     <body name="dump_hopper" pos="0.4 3.7 0.0">
-      <geom name="hopper_floor" type="box" pos="0 0 0.05" size="1.35 1.05 0.05" contype="3" conaffinity="3" rgba="0.22 0.24 0.28 1" />
+      <geom name="hopper_floor" type="box" pos="0 0 0.05" size="1.35 1.05 0.05" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.22 0.24 0.28 1" />
       <geom name="hopper_wall_n" type="box" pos="0 1.10 0.45" euler="-0.28 0 0" size="1.40 0.05 0.45" contype="3" conaffinity="3" material="steel_hopper" />
       <geom name="hopper_wall_s" type="box" pos="0 -1.10 0.45" euler="0.28 0 0" size="1.40 0.05 0.45" contype="3" conaffinity="3" material="steel_hopper" />
       <geom name="hopper_wall_e" type="box" pos="1.40 0 0.45" euler="0 0.28 0" size="0.05 1.10 0.45" contype="3" conaffinity="3" material="steel_hopper" />
       <geom name="hopper_wall_w" type="box" pos="-1.40 0 0.45" euler="0 -0.28 0" size="0.05 1.10 0.45" contype="3" conaffinity="3" material="steel_hopper" />
     </body>
-    <geom name="curb_front" type="box" pos="5.2 0.0 0.08" size="0.14 2.2 0.08" material="concrete_mat" contype="1" conaffinity="1" />
-    <geom name="curb_right" type="box" pos="3.7 -2.2 0.08" size="1.6 0.14 0.08" material="concrete_mat" contype="1" conaffinity="1" />
-    <geom name="curb_left" type="box" pos="3.7 2.2 0.08" size="1.6 0.14 0.08" material="concrete_mat" contype="1" conaffinity="1" />
-    <geom name="back_berm" type="cylinder" pos="8.5 1.5 0.6" euler="0 1.5708 0.3" size="1.4 6.5" material="dirt_mound" contype="0" conaffinity="0" />
-    <geom name="cone_1" type="cylinder" pos="5.4 -2.3 0.25" size="0.12 0.25" material="cone_orange" contype="0" conaffinity="0" />
-    <geom name="cone_2" type="cylinder" pos="5.4 2.3 0.25" size="0.12 0.25" material="cone_orange" contype="0" conaffinity="0" />
-    <geom name="cone_3" type="cylinder" pos="2.1 -2.3 0.25" size="0.12 0.25" material="cone_orange" contype="0" conaffinity="0" />
-    <geom name="cone_4" type="cylinder" pos="-1.2 4.8 0.25" size="0.12 0.25" material="cone_orange" contype="0" conaffinity="0" />
     <body name="boulder_1" pos="3.26 -0.79 0.09">
       <freejoint />
-      <geom name="boulder_1_geom" type="box" size="0.138 0.127 0.08" euler="0 0 0.42" mass="55" contype="3" conaffinity="3" rgba="0.6 0.52 0.41 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_1_geom" type="box" size="0.138 0.127 0.08" euler="0 0 0.42" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.6 0.52 0.41 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_2" pos="3.22 -0.26 0.09">
       <freejoint />
-      <geom name="boulder_2_geom" type="box" size="0.131 0.127 0.075" euler="0 0 -1.14" mass="55" contype="3" conaffinity="3" rgba="0.46 0.4 0.31 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_2_geom" type="box" size="0.131 0.127 0.075" euler="0 0 -1.14" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.46 0.4 0.31 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_3" pos="3.26 0.25 0.09">
       <freejoint />
-      <geom name="boulder_3_geom" type="box" size="0.137 0.138 0.081" euler="0 0 -1.18" mass="55" contype="3" conaffinity="3" rgba="0.58 0.5 0.39 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_3_geom" type="box" size="0.137 0.138 0.081" euler="0 0 -1.18" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.58 0.5 0.39 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_4" pos="3.27 0.74 0.09">
       <freejoint />
-      <geom name="boulder_4_geom" type="box" size="0.135 0.149 0.072" euler="0 0 -0.98" mass="55" contype="3" conaffinity="3" rgba="0.44 0.38 0.3 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_4_geom" type="box" size="0.135 0.149 0.072" euler="0 0 -0.98" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.44 0.38 0.3 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_5" pos="3.68 -0.74 0.09">
       <freejoint />
-      <geom name="boulder_5_geom" type="box" size="0.154 0.142 0.076" euler="0 0 1.14" mass="55" contype="3" conaffinity="3" rgba="0.5 0.43 0.34 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_5_geom" type="box" size="0.154 0.142 0.076" euler="0 0 1.14" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.5 0.43 0.34 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_6" pos="3.65 -0.22 0.09">
       <freejoint />
-      <geom name="boulder_6_geom" type="box" size="0.149 0.146 0.077" euler="0 0 0.49" mass="55" contype="3" conaffinity="3" rgba="0.43 0.37 0.29 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_6_geom" type="box" size="0.149 0.146 0.077" euler="0 0 0.49" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.43 0.37 0.29 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_7" pos="3.63 0.23 0.09">
       <freejoint />
-      <geom name="boulder_7_geom" type="box" size="0.132 0.127 0.067" euler="0 0 -0.53" mass="55" contype="3" conaffinity="3" rgba="0.55 0.47 0.37 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_7_geom" type="box" size="0.132 0.127 0.067" euler="0 0 -0.53" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.55 0.47 0.37 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_8" pos="3.64 0.74 0.09">
       <freejoint />
-      <geom name="boulder_8_geom" type="box" size="0.136 0.128 0.084" euler="0 0 0.36" mass="55" contype="3" conaffinity="3" rgba="0.54 0.46 0.37 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_8_geom" type="box" size="0.136 0.128 0.084" euler="0 0 0.36" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.54 0.46 0.37 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_9" pos="4.02 -0.73 0.09">
       <freejoint />
-      <geom name="boulder_9_geom" type="box" size="0.135 0.131 0.085" euler="0 0 0.34" mass="55" contype="3" conaffinity="3" rgba="0.53 0.46 0.36 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_9_geom" type="box" size="0.135 0.131 0.085" euler="0 0 0.34" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.53 0.46 0.36 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_10" pos="4.06 -0.22 0.09">
       <freejoint />
-      <geom name="boulder_10_geom" type="box" size="0.153 0.127 0.066" euler="0 0 -0.44" mass="55" contype="3" conaffinity="3" rgba="0.47 0.4 0.32 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_10_geom" type="box" size="0.153 0.127 0.066" euler="0 0 -0.44" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.47 0.4 0.32 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_11" pos="4.03 0.29 0.09">
       <freejoint />
-      <geom name="boulder_11_geom" type="box" size="0.156 0.129 0.078" euler="0 0 -0.25" mass="55" contype="3" conaffinity="3" rgba="0.6 0.52 0.41 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_11_geom" type="box" size="0.156 0.129 0.078" euler="0 0 -0.25" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.6 0.52 0.41 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_12" pos="4.05 0.73 0.09">
       <freejoint />
-      <geom name="boulder_12_geom" type="box" size="0.137 0.137 0.07" euler="0 0 0.2" mass="55" contype="3" conaffinity="3" rgba="0.6 0.52 0.41 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_12_geom" type="box" size="0.137 0.137 0.07" euler="0 0 0.2" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.6 0.52 0.41 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_13" pos="4.44 -0.77 0.09">
       <freejoint />
-      <geom name="boulder_13_geom" type="box" size="0.16 0.135 0.067" euler="0 0 -1.09" mass="55" contype="3" conaffinity="3" rgba="0.44 0.38 0.3 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_13_geom" type="box" size="0.16 0.135 0.067" euler="0 0 -1.09" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.44 0.38 0.3 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_14" pos="4.46 -0.23 0.09">
       <freejoint />
-      <geom name="boulder_14_geom" type="box" size="0.143 0.122 0.073" euler="0 0 1.19" mass="55" contype="3" conaffinity="3" rgba="0.53 0.46 0.36 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_14_geom" type="box" size="0.143 0.122 0.073" euler="0 0 1.19" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.53 0.46 0.36 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_15" pos="4.49 0.28 0.09">
       <freejoint />
-      <geom name="boulder_15_geom" type="box" size="0.13 0.142 0.079" euler="0 0 0.09" mass="55" contype="3" conaffinity="3" rgba="0.47 0.4 0.32 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_15_geom" type="box" size="0.13 0.142 0.079" euler="0 0 0.09" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.47 0.4 0.32 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_16" pos="4.46 0.72 0.09">
       <freejoint />
-      <geom name="boulder_16_geom" type="box" size="0.143 0.134 0.084" euler="0 0 0.9" mass="55" contype="3" conaffinity="3" rgba="0.47 0.4 0.32 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_16_geom" type="box" size="0.143 0.134 0.084" euler="0 0 0.9" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.47 0.4 0.32 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_17" pos="3.55 -0.38 0.24">
       <freejoint />
-      <geom name="boulder_17_geom" type="box" size="0.157 0.146 0.071" euler="0 0 0.33" mass="55" contype="3" conaffinity="3" rgba="0.54 0.46 0.37 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_17_geom" type="box" size="0.157 0.146 0.071" euler="0 0 0.33" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.54 0.46 0.37 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <body name="boulder_18" pos="3.52 0.37 0.24">
       <freejoint />
-      <geom name="boulder_18_geom" type="box" size="0.146 0.143 0.076" euler="0 0 -1.2" mass="55" contype="3" conaffinity="3" rgba="0.48 0.41 0.33 1" friction="3.0 0.40 0.20" solref="0.04 1.5" solimp="0.92 0.96 0.001" />
+      <geom name="boulder_18_geom" type="box" size="0.146 0.143 0.076" euler="0 0 -1.2" mass="18" contype="3" conaffinity="3" condim="6" margin="0" rgba="0.48 0.41 0.33 1" friction="3.5 0.50 0.25" solref="0.04 1.0" solimp="0.92 0.96 0.001" />
     </body>
     <camera name="site_cam" pos="6.8 -4.2 4.2" xyaxes="0.62 0.78 0 -0.45 0.36 0.82" fovy="55" />
   </worldbody>
   <equality>
-    <connect body1="chassis piston rod" body2="boom" anchor="1.336 0 0" />
-    <connect body1="boom piston rod" body2="arm" anchor="1.147 0 0" />
-    <connect body1="H link" body2="arm" anchor="0.454 0 0" />
-    <connect body1="side link" body2="H link" anchor="0.449 0 0" />
+    <connect solref="0.008 1.0" solimp="0.95 0.99 0.001" body1="chassis piston rod" body2="boom" anchor="1.336 0 0" />
+    <connect solref="0.008 1.0" solimp="0.95 0.99 0.001" body1="boom piston rod" body2="arm" anchor="1.147 0 0" />
+    <connect solref="0.008 1.0" solimp="0.95 0.99 0.001" body1="H link" body2="arm" anchor="0.454 0 0" />
+    <connect solref="0.008 1.0" solimp="0.95 0.99 0.001" body1="side link" body2="H link" anchor="0.449 0 0" />
   </equality>
   <contact>
     <exclude body1="chassis piston rod" body2="boom" />

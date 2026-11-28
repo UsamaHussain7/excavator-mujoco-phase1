@@ -3,7 +3,7 @@ import sys, time, math, random
 import numpy as np
 import rclpy
 from rclpy.node import Node
-from sensor_msgs.msg import JointState, Image
+from sensor_msgs.msg import JointState, Image, PointCloud2, PointField
 from geometry_msgs.msg import PoseStamped, PointStamped, Twist, PoseArray, Pose
 from std_msgs.msg import String, Bool, Float32, Float32MultiArray
 import mujoco
@@ -26,6 +26,7 @@ class ExcavatorROS2Bridge(Node):
         self.yaw_id = int(self.model.joint("drive_yaw").qposadr.item())
         self.beacon_geom_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, "safety_beacon_led")
         self.bucket_site_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SITE, "bucket_tip")
+        self.lidar_site_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SITE, "lidar_site")
 
         self.arm_joints = {
             "Rotation": self.model.joint("chassis"),
@@ -73,6 +74,14 @@ class ExcavatorROS2Bridge(Node):
         self.bucket_pub = self.create_publisher(PoseStamped, "/bucket_pose", 10)
         self.boulder_pub = self.create_publisher(PoseArray, "/boulder_poses", 10)
         self.state_pub = self.create_publisher(String, "/autonomy_state", 10)
+        self.lidar_pub = self.create_publisher(PointCloud2, "/lidar/points", 2)
+        az = np.linspace(-np.pi, np.pi, 180, endpoint=False)
+        el = np.deg2rad(np.array([-28.0, -20.0, -13.0, -7.0, -2.0, 4.0]))
+        AZ, EL = np.meshgrid(az, el)
+        self.lidar_dirs_local = np.stack([np.cos(EL)*np.cos(AZ), np.cos(EL)*np.sin(AZ), np.sin(EL)], axis=-1).reshape(-1, 3).astype(np.float64)
+        self.lidar_nray = self.lidar_dirs_local.shape[0]
+        self.lidar_geomid = np.zeros(self.lidar_nray, dtype=np.int32)
+        self.lidar_dist = np.zeros(self.lidar_nray, dtype=np.float64)
 
         self.create_subscription(Twist, "/cmd_vel", self.on_cmd_vel, 10)
         self.create_subscription(PointStamped, "/bucket_target", self.on_bucket_target, 10)
@@ -85,6 +94,7 @@ class ExcavatorROS2Bridge(Node):
         self.create_timer(0.02, self.publish_telemetry)
         self.cam_rr_idx = 0
         self.create_timer(0.05, self.publish_cameras)
+        self.create_timer(0.10, self.publish_lidar)
         self.get_logger().info(f"Single-process 640x480 bridge active | cams={self.cam_names}")
 
     def set_safety_beacon(self, is_autonomous: bool):
@@ -211,6 +221,34 @@ class ExcavatorROS2Bridge(Node):
         im.data = rgb.tobytes()
         self.cam_pubs[cname].publish(im)
 
+    def publish_lidar(self):
+        if self.lidar_site_id == -1:
+            return
+        pnt = self.data.site_xpos[self.lidar_site_id].astype(np.float64).copy()
+        mat = self.data.site_xmat[self.lidar_site_id].reshape(3, 3).astype(np.float64)
+        vec = np.ascontiguousarray(self.lidar_dirs_local @ mat.T)
+        mujoco.mj_multiRay(self.model, self.data, pnt, vec.ravel(), None, 1, -1, self.lidar_geomid, self.lidar_dist, None, self.lidar_nray, 16.0)
+        valid = (self.lidar_dist > 0.35) & (self.lidar_dist < 15.5)
+        if not np.any(valid):
+            return
+        pts = (pnt[None, :] + vec[valid] * self.lidar_dist[valid, None]).astype(np.float32)
+        msg = PointCloud2()
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.header.frame_id = "world"
+        msg.height = 1
+        msg.width = pts.shape[0]
+        msg.fields = [
+            PointField(name="x", offset=0, datatype=PointField.FLOAT32, count=1),
+            PointField(name="y", offset=4, datatype=PointField.FLOAT32, count=1),
+            PointField(name="z", offset=8, datatype=PointField.FLOAT32, count=1),
+        ]
+        msg.is_bigendian = False
+        msg.point_step = 12
+        msg.row_step = 12 * pts.shape[0]
+        msg.is_dense = True
+        msg.data = pts.tobytes()
+        self.lidar_pub.publish(msg)
+
     def publish_telemetry(self):
         now = self.get_clock().now().to_msg()
         js = JointState()
@@ -266,13 +304,13 @@ def main():
             with mujoco.viewer.launch_passive(node.model, node.data) as viewer:
                 while viewer.is_running() and rclpy.ok():
                     t0 = time.time()
-                    for _ in range(16):
-                        rclpy.spin_once(node, timeout_sec=0.0)
+                    rclpy.spin_once(node, timeout_sec=0.0)
+                    for _ in range(3):
                         node.apply_controls()
                         mujoco.mj_step(node.model, node.data)
                     viewer.sync()
                     el = time.time() - t0
-                    target_dt = dt * 16.0
+                    target_dt = dt * 3.0
                     if el < target_dt:
                         time.sleep(target_dt - el)
     except KeyboardInterrupt:

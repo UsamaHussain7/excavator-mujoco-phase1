@@ -2,18 +2,19 @@
 import os, time, math, signal, subprocess, threading
 from datetime import datetime
 import numpy as np
-from PIL import Image as PILImage, ImageTk
+from collections import deque
+from PIL import Image as PILImage, ImageTk, ImageDraw
 import tkinter as tk
 import rclpy
 from rclpy.node import Node
-from sensor_msgs.msg import Image, JointState
+from sensor_msgs.msg import Image, JointState, PointCloud2
 from geometry_msgs.msg import PoseStamped, PoseArray, Twist
 from std_msgs.msg import String, Bool, Float32MultiArray
 
 TOPICS = [
     "/joint_states", "/joint_targets", "/bucket_pose", "/boulder_poses",
     "/autonomy_state", "/cmd_vel", "/manual_arm_vel", "/bucket_target",
-    "/camera/cab/image_raw", "/camera/boom/image_raw", "/camera/site/image_raw",
+    "/camera/cab/image_raw", "/camera/boom/image_raw", "/camera/site/image_raw", "/lidar/points",
 ]
 
 
@@ -21,6 +22,10 @@ class OperatorStudioNode(Node):
     def __init__(self):
         super().__init__("operator_studio")
         self.frames = {"cab": None, "boom": None, "site": None}
+        self.global_map = {}
+        self.latest_lidar_pts = np.zeros((0, 3), dtype=np.float32)
+        self.bucket_trail = deque(maxlen=90)
+        self.exc_pose = [0.0, 0.0, 0.0]
         self.autonomy_state, self.lighting = "MANUAL_READY", "day"
         self.recording, self.rec_proc, self.rec_start_dt, self.temp_bag_dir = False, None, None, ""
         self.idle_sec, self.last_telemetry_t = 0.0, None
@@ -37,6 +42,7 @@ class OperatorStudioNode(Node):
         self.create_subscription(Image, "/camera/cab/image_raw", lambda m: self.on_img("cab", m), 2)
         self.create_subscription(Image, "/camera/boom/image_raw", lambda m: self.on_img("boom", m), 2)
         self.create_subscription(Image, "/camera/site/image_raw", lambda m: self.on_img("site", m), 2)
+        self.create_subscription(PointCloud2, "/lidar/points", self.on_lidar, 2)
         self.create_subscription(String, "/autonomy_state", self.on_state, 10)
         self.create_subscription(JointState, "/joint_states", self.on_joints, 10)
         self.create_subscription(PoseStamped, "/bucket_pose", self.on_bucket, 10)
@@ -56,6 +62,20 @@ class OperatorStudioNode(Node):
         self.cmd_pub.publish(Twist())
         self.arm_pub.publish(Float32MultiArray(data=[0.0, 0.0, 0.0, 0.0]))
 
+    def on_lidar(self, msg):
+        if msg.width == 0:
+            return
+        pts = np.frombuffer(msg.data, dtype=np.float32).reshape((-1, 3))
+        self.latest_lidar_pts = pts
+        gx = np.floor(pts[:, 0] / 0.20).astype(np.int32)
+        gy = np.floor(pts[:, 1] / 0.20).astype(np.int32)
+        for ix, iy, z in zip(gx.tolist(), gy.tolist(), pts[:, 2].tolist()):
+            if -45 <= ix <= 55 and -45 <= iy <= 45:
+                key = (ix, iy)
+                prev = self.global_map.get(key)
+                if prev is None or z > prev:
+                    self.global_map[key] = z
+
     def on_img(self, key, msg):
         self.frames[key] = np.frombuffer(msg.data, dtype=np.uint8).reshape((msg.height, msg.width, 3))
 
@@ -63,6 +83,8 @@ class OperatorStudioNode(Node):
         self.autonomy_state = msg.data
 
     def on_joints(self, msg):
+        d = dict(zip(msg.name, msg.position))
+        self.exc_pose = [d.get("drive_x", 0.0), d.get("drive_y", 0.0), d.get("drive_yaw", 0.0) + d.get("chassis", 0.0)]
         now = time.monotonic()
         if self.recording and self.last_telemetry_t is not None and msg.velocity:
             if max(abs(v) for v in msg.velocity[:6]) < 0.015:
@@ -70,6 +92,7 @@ class OperatorStudioNode(Node):
         self.last_telemetry_t = now
 
     def on_bucket(self, msg):
+        self.bucket_trail.append((msg.pose.position.x, msg.pose.position.y, msg.pose.position.z))
         x, y, z = msg.pose.position.x, msg.pose.position.y, msg.pose.position.z
         if self.recording:
             self.total_frame_checks += 1
@@ -90,6 +113,8 @@ class OperatorStudioNode(Node):
             return
         os.makedirs("dataset_mcap", exist_ok=True)
         self.idle_sec, self.in_frame_count, self.total_frame_checks, self.hopper_delivered = 0.0, 0, 0, False
+        self.global_map.clear()
+        self.bucket_trail.clear()
         self.rec_start_dt = datetime.now()
         self.temp_bag_dir = f"dataset_mcap/.tmp_{self.rec_start_dt.strftime('%Y%m%d_%H%M%S')}"
         self.rec_proc = subprocess.Popen(
@@ -127,12 +152,18 @@ class StudioGUI:
         self.root.configure(bg="#F4F6F9")
 
         cam_frame = tk.Frame(self.root, bg="#F4F6F9")
-        cam_frame.pack(padx=6, pady=4)
+        cam_frame.pack(padx=6, pady=3)
         self.cam_labels = {}
-        for idx, (k, t) in enumerate([("cab", "CAB CAM"), ("boom", "BOOM CAM"), ("site", "SITE CAM")]):
+        panels = [
+            ("cab",   "1. CAB CAM (OPERATOR VIEW)", 0, 0),
+            ("boom",  "2. BOOM CAM (BUCKET CLOSE-UP)", 0, 1),
+            ("site",  "3. SITE CAM (WORKSITE OVERVIEW)", 1, 0),
+            ("lidar", "4. GLOBAL LIDAR MAP & TRAJECTORY PLANNER", 1, 1),
+        ]
+        for k, t, r, c in panels:
             box = tk.LabelFrame(cam_frame, text=t, bg="#FFFFFF", fg="#1F2937", font=("Sans", 9, "bold"))
-            box.grid(row=0, column=idx, padx=4)
-            lbl = tk.Label(box, text="waiting for camera...", bg="#E5E7EB", width=55, height=20)
+            box.grid(row=r, column=c, padx=4, pady=3)
+            lbl = tk.Label(box, text="waiting for sensor...", bg="#E5E7EB", width=58, height=15)
             lbl.pack(padx=2, pady=2)
             self.cam_labels[k] = lbl
 
@@ -243,13 +274,89 @@ class StudioGUI:
             self.node.stop_and_grade()
             self.rec_btn.config(text="REC EPISODE", bg="#111827")
 
+    def render_lidar_map(self, W, H):
+        img = PILImage.new("RGB", (W, H), (248, 250, 252))
+        draw = ImageDraw.Draw(img)
+        scale = 22.0
+        ox, oy = 125, int(H * 0.58)
+
+        def w2p(wx, wy):
+            return int(ox + wx * scale), int(oy - wy * scale)
+
+        for gx in range(-4, 11):
+            px, _ = w2p(gx, 0)
+            draw.line([(px, 0), (px, H)], fill=(226, 232, 240), width=1)
+        for gy in range(-6, 8):
+            _, py = w2p(0, gy)
+            draw.line([(0, py), (W, py)], fill=(226, 232, 240), width=1)
+
+        obs_in_swing = 0
+        ex, ey, eyaw = self.node.exc_pose
+        for (ix, iy), z in self.node.global_map.copy().items():
+            wx, wy = (ix + 0.5) * 0.20, (iy + 0.5) * 0.20
+            px, py = w2p(wx, wy)
+            if not (0 <= px < W and 0 <= py < H):
+                continue
+            dist_exc = math.hypot(wx - ex, wy - ey)
+            if z < 0.04:
+                col = (203, 213, 225)
+            elif z < 0.35:
+                col = (217, 119, 6)
+            else:
+                col = (220, 38, 38) if dist_exc < 4.8 else (37, 99, 235)
+                if 1.4 < dist_exc < 4.8 and wy < 2.4:
+                    obs_in_swing += 1
+            draw.rectangle([px - 2, py - 2, px + 2, py + 2], fill=col)
+
+        pts = self.node.latest_lidar_pts
+        if pts.shape[0] > 0:
+            for wx, wy, wz in pts[::3]:
+                px, py = w2p(float(wx), float(wy))
+                if 0 <= px < W and 0 <= py < H:
+                    draw.point((px, py), fill=(16, 185, 129))
+
+        epx, epy = w2p(ex, ey)
+        r_px = int(4.6 * scale)
+        swing_col = (220, 38, 38) if obs_in_swing > 0 else (22, 163, 74)
+        draw.ellipse([epx - r_px, epy - r_px, epx + r_px, epy + r_px], outline=swing_col, width=2)
+
+        if len(self.node.bucket_trail) > 0:
+            bx, by, _ = self.node.bucket_trail[-1]
+            hopper_x, hopper_y = 0.4, 3.7
+            arc_pts = []
+            for t in np.linspace(0.0, 1.0, 14):
+                ax = (1 - t) * bx + t * hopper_x + 0.8 * math.sin(math.pi * t)
+                ay = (1 - t) * by + t * hopper_y
+                arc_pts.append(w2p(ax, ay))
+            draw.line(arc_pts, fill=(14, 165, 233), width=2)
+
+        if len(self.node.bucket_trail) >= 2:
+            trail_pts = [w2p(tx, ty) for tx, ty, _ in self.node.bucket_trail]
+            draw.line(trail_pts, fill=(124, 58, 237), width=2)
+            draw.ellipse([trail_pts[-1][0] - 4, trail_pts[-1][1] - 4, trail_pts[-1][0] + 4, trail_pts[-1][1] + 4], fill=(124, 58, 237))
+
+        draw.rectangle([epx - 10, epy - 8, epx + 10, epy + 8], fill=(245, 158, 11), outline=(17, 24, 39), width=2)
+        head_x = int(epx + 22 * math.cos(eyaw))
+        head_y = int(epy - 22 * math.sin(eyaw))
+        draw.line([(epx, epy), (head_x, head_y)], fill=(17, 24, 39), width=2)
+
+        alert = "OBSTACLE ALERT" if obs_in_swing > 0 else "CLEAR"
+        status_txt = f"MAP CELLS: {len(self.node.global_map)} | SWING PATH: {alert}"
+        draw.rectangle([6, 6, W - 6, 24], fill=(255, 255, 255))
+        draw.text((10, 9), status_txt, fill=swing_col)
+        draw.text((10, H - 18), "Amber: Dig Pile | Blue/Red: Walls/Obstacles | Purple: Bucket Trail | Cyan: Planned Arc", fill=(71, 85, 105))
+        return img
+
     def refresh(self):
         for k in ("cab", "boom", "site"):
             arr = self.node.frames[k]
             if arr is not None:
-                im = ImageTk.PhotoImage(PILImage.fromarray(arr).resize((440, 330), PILImage.Resampling.BILINEAR))
+                im = ImageTk.PhotoImage(PILImage.fromarray(arr).resize((430, 255), PILImage.Resampling.BILINEAR))
                 self.photo_refs[k] = im
-                self.cam_labels[k].config(image=im, text="", width=440, height=330)
+                self.cam_labels[k].config(image=im, text="", width=430, height=255)
+        lidar_im = ImageTk.PhotoImage(self.render_lidar_map(430, 255))
+        self.photo_refs["lidar"] = lidar_im
+        self.cam_labels["lidar"].config(image=lidar_im, text="", width=430, height=255)
         fr = (self.node.in_frame_count / max(1, self.node.total_frame_checks)) * 100.0
         self.hud_lbl.config(text=(f"[{'REC' if self.node.recording else 'READY'}] {self.node.autonomy_state} | "
                                   f"Light: {self.node.lighting.upper()} | Pause: {self.node.idle_sec:.1f}s/3.0s | "
